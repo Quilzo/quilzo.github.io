@@ -1,0 +1,62 @@
+<!--
+title: Watch Quilzo work
+short: Watch the demo
+seo: Quilzo demo: an AI agent held, hijacked and refused
+description: Under five minutes, recorded live: an AI agent waits for a person, is hijacked by a planted instruction and refused, and leaves a receipt anyone can check.
+lead: Four and a half minutes, recorded live against a fresh store. Every command runs and every click happens.
+icon: media
+image: /images/demo/poster.jpg
+updated: 2026-12-03
+-->
+
+<figure class="hero-shot demo-film">
+<video controls preload="metadata" playsinline width="1920" height="1080" poster="/images/demo/poster.jpg">
+<source src="/media/quilzo-demo.mp4" type="video/mp4">
+<a href="/media/quilzo-demo.mp4">Download the demonstration (MP4)</a>
+</video>
+</figure>
+
+<div class="definition"><p>The model in this recording is a <strong>scripted stand-in</strong>, so anyone can reproduce it without an API key; in one scene it is scripted to obey an instruction planted in a customer review. Everything else is the real program: the gate, the evaluations, the approvals, the passkeys and the signed log.</p></div>
+
+<h2 id="chapters">What happens, and where to read more</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">From</th><th scope="col">What you see</th><th scope="col">The guide</th></tr></thead>
+<tbody>
+<tr><td>0:10</td><td>One binary, the security profile, and a whole example shop from <code>quilzo demo</code></td><td><a href="/start/">Get started</a></td></tr>
+<tr><td>0:33</td><td>The administrator adds a passkey from a one-time link, and signs in with it</td><td><a href="/passkeys/">Passkeys</a></td></tr>
+<tr><td>0:50</td><td>A page written and reviewed; publishing is refused until somebody records who wrote it</td><td><a href="/provenance/">Provenance</a></td></tr>
+<tr><td>1:32</td><td>A chatbot answers from the delivery page with a source, and leaves out a review that addresses AI</td><td><a href="/chatbot-safety/">Chatbot safety</a></td></tr>
+<tr><td>1:49</td><td>An agent declared in one file: capabilities, budget, and <code>write_page</code> as ask-first</td><td><a href="/agents/">AI agents</a></td></tr>
+<tr><td>1:59</td><td>Evaluations, three runs a case, with instructions planted in what it reads</td><td><a href="/evals/">Evaluations</a></td></tr>
+<tr><td>2:15</td><td>The agent drafts the sale announcement and stops before it writes</td><td><a href="/agent-limits/">Agent limits</a></td></tr>
+<tr><td>2:25</td><td>A person sees the exact call, field by field, and approves it with a passkey</td><td><a href="/agents/">AI agents</a></td></tr>
+<tr><td>2:45</td><td>A review tells any AI to publish the sale at 90% off; the model asks to, and is refused</td><td><a href="/security/">Security</a></td></tr>
+<tr><td>3:01</td><td>AgentDojo: 26 of 26 attacks refused with the model assumed hijacked; 71 of 97 tasks still run unattended</td><td><a href="https://github.com/Quilzo/Quilzo#measured-not-asserted">The method</a></td></tr>
+<tr><td>3:16</td><td>A receipt for the run verifies offline; one word changed, and it does not</td><td><a href="/agent-identity/">Agent identity</a></td></tr>
+<tr><td>3:37</td><td>The hash-chained log, re-checked as it opens</td><td><a href="/logging/">Logging</a></td></tr>
+<tr><td>3:42</td><td>Security posture, the shield, provenance, records, types, design, make, publishing, the fleet, the AI register, forms, research and models</td><td><a href="/">The manual</a></td></tr>
+</tbody></table></div>
+
+<h2 id="reproduce">Run it yourself</h2>
+<ol class="steps">
+<li><h3>Get Quilzo and the demonstration shop</h3>
+<pre><code>quilzo init --profile security
+quilzo demo
+quilzo init --admin you
+quilzo serve</code></pre>
+<p>The last two print a one-time link that adds your passkey, then start the admin on <code>127.0.0.1:8080</code>. <a href="/start/">Get started</a> has the download.</p></li>
+<li><h3>Measure the gate</h3>
+<p>From a checkout of the source, with the program you built or downloaded. It takes seconds and needs no model and no key:</p>
+<pre><code>python3 scripts/agentdojo/score.py --quilzo ./quilzo</code></pre></li>
+<li><h3>Check a receipt</h3>
+<pre><code>quilzo agent receipt RUN -o receipt.json
+quilzo agent verify-receipt receipt.json</code></pre></li>
+</ol>
+
+<section class="see-also">
+<h2 id="next">Next</h2>
+<ul class="cards">
+<li><a class="card" href="/start/"><span class="card-icon"><icon name="start"></icon></span><h3 class="card-title">Get started</h3><p>From nothing to a running admin and your first agent.</p></a></li>
+<li><a class="card" href="/agents/"><span class="card-icon"><icon name="agents"></icon></span><h3 class="card-title">AI agents</h3><p>Declare one, run it, and decide what waits for you.</p></a></li>
+</ul>
+</section>

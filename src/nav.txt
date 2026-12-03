@@ -4,6 +4,7 @@
 
 ## Get started
 start
+demo
 today
 install
 concepts

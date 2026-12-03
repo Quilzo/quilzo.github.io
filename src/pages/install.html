@@ -5,24 +5,34 @@ seo: Install Quilzo: build from source or a container, run it
 description: Build Quilzo from source or as a container, run it with Docker Compose or by hand: admin on loopback, TLS, a separate log writer, encrypted backups.
 lead: Get the program, check it came from this project, and run it the way it is meant to be run.
 icon: download
-updated: 2026-11-18
+updated: 2026-12-03
 -->
 
 <div class="definition"><p>Quilzo is <strong>one static binary</strong> with no dependencies to install. It runs as two processes from the same store: <code>quilzo serve</code>, the admin, which belongs on loopback; and <code>quilzo site</code>, the public site, which has no editing surface at all.</p></div>
 <h2 id="get-it">Get the program</h2>
-<p>No release is published yet. Build it from source, or build the container image from the source.</p>
+<p>Download a release, run the release's container image, or build either from the source.</p>
 <ol class="steps">
-<li><h3>Build it</h3><p>Go 1.27 and nothing else: <code>go.mod</code> requires no module.</p>
+<li><h3>Download a release</h3><p>Each release has one static binary for Linux, macOS and Windows on amd64 and arm64, a <code>SHA256SUMS</code> list, a CycloneDX bill of materials and a cryptographic inventory. Check the file before you run it: the checksum proves it matches the list, and the attestation proves this project's release workflow built it from a tag, and names the tag.</p>
+<pre><code>curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/quilzo-linux-amd64
+curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+gh attestation verify quilzo-linux-amd64 --repo Quilzo/Quilzo
+sudo install -m 0755 quilzo-linux-amd64 /usr/local/bin/quilzo</code></pre></li>
+<li><h3>Or run the release's container image</h3><p><code>ghcr.io/quilzo/quilzo</code>, tagged with each release's version, carries the same attestation. Once checked, run it by its digest rather than by a tag, since a tag is whatever was pushed under it last.</p>
+<pre><code>gh attestation verify oci://ghcr.io/quilzo/quilzo:0.1.1 --repo Quilzo/Quilzo
+docker run --rm -v quilzo:/srv ghcr.io/quilzo/quilzo:0.1.1 init
+docker run -p 8081:8081 -v quilzo:/srv ghcr.io/quilzo/quilzo:0.1.1 site --addr 0.0.0.0:8081</code></pre></li>
+<li><h3>Or build it</h3><p>Go 1.27 and nothing else: <code>go.mod</code> requires no module.</p>
 <pre><code>git clone https://github.com/Quilzo/Quilzo &amp;&amp; cd Quilzo
 go build -o quilzo ./cmd/quilzo
-sudo install -m 0755 quilzo /usr/local/bin/quilzo</code></pre><p>Once a release is tagged, <code>go install github.com/quilzo/quilzo/cmd/quilzo@vX.Y.Z</code> makes a binary that says <code>vX.Y.Z</code> to <code>quilzo version</code>.</p></li>
+sudo install -m 0755 quilzo /usr/local/bin/quilzo</code></pre><p><code>go install github.com/quilzo/quilzo/cmd/quilzo@v0.1.1</code> makes a binary that says <code>v0.1.1</code> to <code>quilzo version</code>.</p></li>
 <li><h3>Or build the container</h3><p>Built on <code>gcr.io/distroless/static-debian12:nonroot</code>: the binary, CA certificates and a passwd entry. No shell and no package manager. It runs as nonroot (uid 65532).</p>
 <pre><code>docker build -t quilzo .
 docker run --rm -v quilzo:/srv quilzo init
 docker run --rm -v quilzo:/srv quilzo demo
 docker run -p 8081:8081 -v quilzo:/srv quilzo site --addr 0.0.0.0:8081</code></pre><p>The image's entrypoint is <code>quilzo --root /srv/store</code>, so any command given to it runs against <code>/srv/store</code>; a <code>--root</code> given after it still wins. Mount the volume at <code>/srv</code>, not at the store, because the templates <code>demo</code> writes live under <code>/srv</code> too. A command that would make a store in the container's own layer says it would go with the container. Built from <code>main</code> like this, the binary says <code>dev</code> to <code>quilzo version</code>, which is what it is. A release's image is built from its tag with <code>--build-arg VERSION=vX.Y.Z</code>, and says that version.</p></li>
 </ol>
-<p>Each release will publish signed binaries for Linux, macOS and Windows on amd64 and arm64, and a container image. <a href="https://github.com/Quilzo/Quilzo/blob/main/INSTALL">INSTALL</a> says how to check them: the checksum, and the build provenance that proves this project's release workflow built the file from a tag.</p>
+<p><a href="https://github.com/Quilzo/Quilzo/blob/main/INSTALL">INSTALL</a> has the rest: <code>make install</code>, packaging, and checking the image.</p>
 <h2 id="production">Run it for real</h2>
 <ol class="steps">
 <li><h3>Make the first administrator</h3><pre><code>quilzo init --admin dana</code></pre><p>It says to start the admin, and prints the link that adds dana's passkey, to be opened once. The account that owns the store, or root, starts <code>quilzo serve</code> and <code>quilzo site</code> without a token; anybody else needs publish, and is told whose store it is.</p></li>
@@ -55,7 +65,7 @@ docker compose run --rm admin demo --examples /srv/templates/examples
 docker compose run --rm admin init --admin you
 docker compose run --rm admin token issue first --principal you   # shown once: keep it
 docker compose up -d</code></pre>
-<p><code>docker build</code> makes the image every Quilzo container runs, from your checkout, under the name <code>.env</code> gives it (<code>quilzo:local</code>). No release is published yet, so there is no image to pull, and <code>compose.yaml</code> names no default: it will not start until <code>.env</code> names one. <code>demo</code> gives the site a design and pages to serve from the start; for a site of your own, run <code>docker compose run --rm admin template use sections</code> in its place. <code>init --admin you</code> prints the link that adds your passkey, naming the published address:</p>
+<p><code>docker build</code> makes the image every Quilzo container runs, from your checkout, under the name <code>.env</code> gives it (<code>quilzo:local</code>). <code>compose.yaml</code> names no default: it will not start until <code>.env</code> names one. To run a release instead of building, set <code>QUILZO_IMAGE=ghcr.io/quilzo/quilzo</code> and <code>QUILZO_VERSION=0.1.1</code> after checking its attestation, and skip the build. <code>demo</code> gives the site a design and pages to serve from the start; for a site of your own, run <code>docker compose run --rm admin template use sections</code> in its place. <code>init --admin you</code> prints the link that adds your passkey, naming the published address:</p>
 <pre class="out"><code>The first administrator is you. Start the admin (quilzo serve) and open this, once, to add their passkey:
 https://localhost:8443/enrol/&lt;redacted&gt;</code></pre>
 <p>The first token is issued before the admin starts, because a store issues a token without being shown one only while it holds none, and signing in to the admin makes one. Then:</p>

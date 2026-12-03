@@ -2,11 +2,11 @@
 title: Get started with Quilzo in ten minutes
 short: Get started
 seo: Get started: run Quilzo in ten minutes
-description: Build Quilzo, sign in, load a demo site and run your first AI agent, with or without a model. One binary, no dependencies, about ten minutes.
+description: Install Quilzo, sign in, load a demo site and run your first AI agent, with or without a model. One binary, no dependencies, about ten minutes.
 lead: From nothing to a running admin, a published site and your first agent, in the order Quilzo needs them.
 icon: start
 screens: Get started, Find, You
-updated: 2026-11-18
+updated: 2026-12-03
 -->
 
 <div class="definition"><p><strong>Quilzo</strong> is the self-hosted AI agent platform: a control plane, an agent studio, a CMS and chatbots in one Go binary. Each agent has a declaration saying what it may do, and one gate enforces it on every action. A person decides on the actions that matter, and every run is recorded in a signed log. It has no third-party dependencies.</p></div>
@@ -18,11 +18,16 @@ updated: 2026-11-18
 <ol class="steps">
 <li>
 <h3>Get the program</h3>
-<p>Build it from source with Go 1.27. There are no third-party modules to download, and no release is published yet.</p>
+<p>Download the latest release for your system (Linux, macOS or Windows, on amd64 or arm64), check it, and install it. On Linux:</p>
+<pre><code>curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/quilzo-linux-amd64
+curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+sudo install -m 0755 quilzo-linux-amd64 /usr/local/bin/quilzo</code></pre>
+<p>Or build it from source with Go 1.27; there are no third-party modules to download:</p>
 <pre><code>git clone https://github.com/Quilzo/Quilzo &amp;&amp; cd Quilzo
 go build -o quilzo ./cmd/quilzo
 sudo install -m 0755 quilzo /usr/local/bin/quilzo</code></pre>
-<p><a href="/install/">Install and run it for real</a> covers the container image and running it as a service.</p>
+<p><a href="/install/">Install and run it for real</a> covers proving where a release was built, the container image and running it as a service.</p>
 </li>
 <li>
 <h3>Create a store, with you as its administrator</h3>

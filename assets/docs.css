@@ -164,10 +164,9 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
   display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; padding: 0 .6rem;
   border-radius: var(--shape-full); color: var(--on-surface); text-decoration: none;
 }
-.brand .mark { width: 28px; height: 28px; }
+.brand .wordmark { display: block; height: 26px; width: auto; }
 .mark-loop { fill: light-dark(#0b57d0, #a8c7fa); }
 .mark-tail { fill: light-dark(#7b4dff, #cbb8ff); }
-.brand-name { font: var(--title-lg); font-weight: 800; letter-spacing: -.01em; }
 .brand-sub { font: var(--title-md); color: var(--on-surface-variant); }
 .bar-links { margin-left: auto; display: flex; align-items: center; }
 .menu-toggle { display: none; }
@@ -472,7 +471,8 @@ a.card:active { border-radius: var(--shape-lg); }
 .hero .lead { font: var(--headline-sm); font-weight: 400; max-width: 46rem; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .hero-shot { margin: 0 0 3.5rem; max-width: 64rem; }
-.hero-shot img { border-radius: var(--shape-xl-inc); border: 1px solid var(--outline-variant); box-shadow: var(--elevation-3); display: block; width: 100%; }
+.hero-shot img, .hero-shot video { border-radius: var(--shape-xl-inc); border: 1px solid var(--outline-variant); box-shadow: var(--elevation-3); display: block; width: 100%; height: auto; }
+.hero-shot video { aspect-ratio: 16 / 9; background: #0b1230; }
 .home-section { max-width: 64rem; margin: 0 0 3.5rem; }
 .home-section > h2 { font: var(--headline-md); font-weight: 700; letter-spacing: -.01em; margin: 0 0 .5rem; }
 .home-section > p { max-width: 46rem; color: var(--on-surface-variant); margin: 0 0 1rem; }

@@ -17,9 +17,7 @@ updated: 2026-11-04
 <li><h3>Give the sending agent a credential</h3><p>A caller authenticates with a Quilzo token or an OAuth connection (see <a href="/agent-interface/">Connect AI apps</a>). Each task runs as one of your agents, under its declaration narrowed by that credential's access.</p></li>
 <li><h3>Let it send work</h3><p>The methods are <code>SendMessage</code>, <code>GetTask</code>, <code>ListTasks</code> and <code>CancelTask</code>, over JSON-RPC with the header <code>A2A-Version: 1.0</code>. The run is the task: kept, traced and receipted like any other. A run that stops for a person to approve a step stays working until somebody here decides.</p></li>
 </ol>
-<h2 id="other-agents">Register other vendors' agents</h2>
-<pre><code>quilzo fleet add https://agents.example.com/.well-known/agent-card.json</code></pre><p>You answer for an agent you register. It appears on the <a href="/fleet/">Fleet</a> map, and <code>quilzo fleet check</code> reads every card again and says which changed.</p>
-<h3 id="call-other-agents">Let your agents call one</h3>
+<h2 id="call-other-agents">Let your agents call another vendor's</h2>
 <p>For your agents to hand work to another vendor's agent, declare it as an integration of kind <code>a2a</code>, from its agent card. Like every declaration, it arrives switched off:</p>
 <pre><code>quilzo integrations import agent-card.json                    # what it offers
 quilzo integrations import agent-card.json --uses translate   # declare one skill</code></pre>
@@ -35,7 +33,6 @@ quilzo integrations import agent-card.json --uses translate   # declare one skil
 <section class="see-also">
 <h2 id="next">Next</h2>
 <ul class="cards">
-<li><a class="card" href="/fleet/"><span class="card-icon"><icon name="fleet"></icon></span><h3 class="card-title">The fleet</h3><p>Every agent, and who called what.</p></a></li>
 <li><a class="card" href="/agent-interface/"><span class="card-icon"><icon name="apps"></icon></span><h3 class="card-title">Connect AI apps</h3><p>The credentials A2A callers use.</p></a></li>
 </ul>
 </section>

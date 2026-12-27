@@ -1,130 +1,81 @@
 <!--
-title: Get started with Quilzo in ten minutes
+title: Get started with Quilzo in a minute
 short: Get started
-seo: Get started: run Quilzo in ten minutes
-description: Install Quilzo, sign in, load a demo site and run your first AI agent, with or without a model. One binary, no dependencies, about ten minutes.
-lead: From nothing to a running admin, a published site and your first agent, in the order Quilzo needs them.
+seo: Get started with Quilzo: your first site in a minute
+description: Download one file, open it, add your passkey, and tell the assistant what you want. How to build your first website or web app with Quilzo.
+lead: Open one file, say what you want, and press Publish.
 icon: start
 screens: Get started, Find, You
-updated: 2026-12-03
+updated: 2026-12-27
 -->
 
-<div class="definition"><p><strong>Quilzo</strong> is the self-hosted AI agent platform: a control plane, an agent studio, a CMS and chatbots in one Go binary. Each agent has a declaration saying what it may do, and one gate enforces it on every action. A person decides on the actions that matter, and every run is recorded in a signed log. It has no third-party dependencies.</p></div>
+<div class="definition"><p><strong>Quilzo</strong> is a web app builder with one AI agent inside. One AI agent builds your web app, then does its daily work, within limits it can't talk its way past. It is free, open source and one program, with nothing to install beside it.</p></div>
 
-<p>This guide takes about ten minutes. You need a terminal on Linux, macOS or Windows. A model is optional: an agent can walk its declaration without one, and you can connect a model at the end.</p>
+<p>This page takes about a minute. You need nothing but the program.</p>
 
-<h2 id="install">Install and sign in</h2>
-
+<h2 id="install">Start it</h2>
 <ol class="steps">
 <li>
 <h3>Get the program</h3>
-<p>Download the latest release for your system (Linux, macOS or Windows, on amd64 or arm64), check it, and install it. On Linux:</p>
-<pre><code>curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/quilzo-linux-amd64
-curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/SHA256SUMS
-sha256sum -c --ignore-missing SHA256SUMS
-sudo install -m 0755 quilzo-linux-amd64 /usr/local/bin/quilzo</code></pre>
-<p>Or build it from source with Go 1.27; there are no third-party modules to download:</p>
-<pre><code>git clone https://github.com/Quilzo/Quilzo &amp;&amp; cd Quilzo
-go build -o quilzo ./cmd/quilzo
-sudo install -m 0755 quilzo /usr/local/bin/quilzo</code></pre>
-<p><a href="/install/">Install and run it for real</a> covers proving where a release was built, the container image and running it as a service.</p>
+<p><a href="https://quilzo.io/download/">Download it</a> for Windows, a Mac or Linux. On Windows, open the file. On a Mac or Linux, one line fetches it and starts it:</p>
+<pre><code>curl -fL -o quilzo https://github.com/Quilzo/Quilzo/releases/latest/download/quilzo-linux-amd64 &amp;&amp; chmod +x quilzo &amp;&amp; ./quilzo start</code></pre>
+<p>On a Mac, write <code>quilzo-darwin-arm64</code>, or <code>quilzo-darwin-amd64</code> with an Intel processor. <a href="/install/">Install and run it</a> says how to check the file first.</p>
 </li>
 <li>
-<h3>Create a store, with you as its administrator</h3>
-<p>A store is a directory holding everything Quilzo keeps: content, history, access policy, credentials, agents and the audit log. Back up that one directory and you have backed up everything.</p>
-<pre><code>quilzo init --admin you</code></pre>
-<pre class="out"><code>created .quilzo
-  content is immutable and addressed by hash; publishing moves a pointer
-The first administrator is you. Start the admin (quilzo serve) and open this, once, to add their passkey:
-http://localhost:8080/enrol/qzenrol_…</code></pre>
-<p>Keep that link for step 5: it adds your passkey, once, within a day, and does nothing else. Commands use <code>.quilzo</code> in the current directory. Pass <code>--root DIR</code> to use another.</p>
+<h3>Add your passkey</h3>
+<p><code>quilzo start</code> makes the place everything is kept, serves the admin and your site, and opens a page in your browser. Add your passkey there, with your fingerprint, your face or a PIN, and you are in. There is no password to remember.</p>
+<p>Your work is at <code>http://localhost:8080</code> and your site at <code>http://localhost:8081</code>, on this computer only. Run <code>quilzo start</code> again whenever you want Quilzo; it makes nothing twice.</p>
 </li>
 <li>
-<h3>Get a token for the command line</h3>
-<p>The admin takes a passkey; the command line takes a token, which proves you are the person the policy names.</p>
-<pre><code>quilzo token issue you --principal you --role admin</code></pre>
-<p>The token is printed once, and only its hash is stored. Save it to <code>~/.quilzo/token</code> with mode 0600 and the command line uses it from then on; the command line also accepts <code>--token</code> or <code>QUILZO_TOKEN</code>. If you lose it, issue another and revoke the first with <code>quilzo token revoke ID</code>.</p>
+<h3>Choose who answers</h3>
+<p>The first time you open <span class="where">Build › Assistant</span>, choose a model on this computer, or a provider where you have an account and a key. Quilzo brings no model of its own (see <a href="/models/">Models</a>).</p>
 </li>
 <li>
-<h3>Load something to work on (optional)</h3>
-<p><code>quilzo demo</code> installs Marginalia, a small paper shop: pages, a product catalogue as structured records, images, listings and forms. Every screenshot in this manual was taken from it.</p>
-<pre><code>quilzo demo</code></pre>
-<pre class="out"><code>Marginalia is installed. A paper shop: products as structured records, a catalogue a machine can read, …
-  11 page(s), 15 record(s), 12 image(s), 7 listing(s), 2 form(s)</code></pre>
-<p>When you are done with it, <code>quilzo demo remove</code> lists what taking it out would remove, and <code>quilzo demo remove --yes</code> removes it and publishes the result. Anything you changed or added stays: an edited page, your own pages and records, enquiries the public sent, and whatever your content still uses. Publish your own changes first; it will not publish unfinished work along with the removal.</p>
+<h3>Say what you want</h3>
+<p>A sentence or two is enough: <em>A site for a bakery in Leeds that makes sourdough, with opening hours and a way to order a cake.</em> Press <strong>Start</strong>, and look at the page beside the conversation. Say what to change, or press <strong>Point at it</strong> and click the thing you mean.</p>
+<figure class="shot"><img src="/images/start/first.webp" alt="What do you want to make? A box to describe it in a sentence or two, with Start and Plan it first"><figcaption>Your first sentence.</figcaption></figure>
 </li>
 <li>
-<h3>Open the admin and sign in</h3>
-<p>The admin listens on loopback by default. <code>--open</code> opens it in your browser.</p>
-<pre><code>quilzo serve --open</code></pre>
-<p>Open the link from step 2 and add your passkey; then sign in with it. Use <code>localhost</code>, not <code>127.0.0.1</code>: a passkey belongs to a name, and a browser refuses an address. Every request a person makes to the admin carries two factors, and a passkey is two on its own (see <a href="/passkeys/#two-factors">two factors on every request</a>). To bring in other people, grant them a role and give them a link of their own (see <a href="/passkeys/#enrolment">a link that adds somebody's passkey</a>), or connect single sign-on (see <a href="/sso/">Single sign-on</a>).</p>
-<figure class="shot"><img src="/images/start/enrol.webp" alt="The page an enrolment link opens: it adds a passkey for you, once, until a time the next day, and asks for a name for the passkey"><figcaption>The link from step 2. There is no password to store or reset.</figcaption></figure>
+<h3>Press Publish</h3>
+<p>Nothing is public until you do, and every version you publish is kept, so you can go back. A page with a blank such as <code>[[your address]]</code>, which only you can fill in, does not publish.</p>
+<figure class="shot"><img src="/images/start/site.webp" alt="The home page of a bakery, as a visitor sees it"><figcaption>A site made this way, as visitors see it.</figcaption></figure>
 </li>
 </ol>
 
-<h2 id="find-your-way">Find your way around the admin</h2>
+<h2 id="publish">Put it on the internet</h2>
+<p><span class="where">Build › Publishing › Put it online</span> moves it to your own Cloudflare account, whose free plan is enough to begin. It is then open to everybody with your computer switched off (see <a href="/online/">Put it online</a>).</p>
 
-<p>Signing in with your passkey opens <span class="where">Today</span>: what is waiting for you to decide, and buttons to start something, such as <strong>Write a page</strong> (see <a href="/today/">Today</a>). The checklist is on <span class="where">Reference › Get started</span>, which signing in with a token opens instead until you dismiss it. It ticks each step when the store shows it is done, not when you click past it.</p>
-<figure class="shot"><img src="/images/start/get-started.webp" alt="The Get started screen with a numbered checklist: write something, give it a shape, publish it"><figcaption>The checklist reads the store, so it stays accurate when you come back to it.</figcaption></figure>
-<p>The menu on the left groups the screens: <strong>Content</strong>, <strong>Release</strong>, <strong>Assurance</strong>, <strong>Protection</strong>, <strong>Administration</strong> and <strong>Reference</strong>. To jump anywhere, press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) and type: Find covers every screen, page, setting and content type.</p>
-<figure class="shot"><img src="/images/start/find.webp" alt="The Find palette open over the Pages screen, showing the Memory screen as a result for the word memory"><figcaption>Find, opened with Ctrl K. The same search is <code>quilzo find WORDS</code> on the command line.</figcaption></figure>
+<h2 id="find-your-way">Find your way around</h2>
+<p>The menu has five places: <strong>Build</strong>, <strong>Data</strong>, <strong>People</strong>, <strong>Activity</strong> and <strong>Settings</strong>. You see the screens you may use. After the first day, signing in opens <a href="/today/">Today</a>: what is waiting for you, and what happened.</p>
+<figure class="shot"><img src="/images/start/get-started.webp" alt="Get started: what the installation is for, and five steps ticked as the store shows each is done"><figcaption>The steps read what is there, so they stay right when you come back.</figcaption></figure>
+<p><span class="where">Settings › Get started</span> ticks each step when it is done, not when you click past it. To jump anywhere, press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac) and type.</p>
+<figure class="shot"><img src="/images/start/find.webp" alt="Find, open over the Pages screen, listing screens with the part of the menu each is in"><figcaption>Find, opened with Ctrl K. The same search is <code>quilzo find WORDS</code> on the command line.</figcaption></figure>
 <ul>
-<li>The name in the bar goes to your start screen: Today, or Pages if you chose to start there.</li>
-<li>A screen below another in the menu has a way up above its heading, such as <strong>← Pages</strong> above a page's editor.</li>
-<li>A message offers the way back to where you were, not to the list of pages.</li>
-<li>Signing in by token, passkey, OIDC or SAML returns you to the screen you asked for.</li>
-<li><strong>Help with this screen</strong> in every footer, <strong>All documentation</strong> and every link that leaves the admin open in a new tab, marked with an icon, and read out as “(opens in a new tab)”, so a form you were filling in stays where it was.</li>
+<li><strong>Help with this screen</strong>, at the foot of every screen, opens its page in this manual.</li>
+<li>The button at the top right changes between light and dark.</li>
+<li><span class="where">Settings › You</span> says what you may do, and where you are signed in.</li>
 </ul>
-<p><span class="where">Reference › You</span> says what you hold and where, as your session holds it: <strong>What you may do</strong>, asked of the whole site and of each place you hold something, through the credential you signed in with, and <strong>Your sessions</strong>. How the admin looks to you is there too.</p>
 
-<h2 id="first-agent">Run your first agent</h2>
+<h2 id="first-agent">Give it a job</h2>
+<p>The assistant also does work by itself. On <span class="where">Build › Jobs</span>, press <strong>Ask for a job</strong> and say, for example, <em>every Monday, write up what people asked us last week</em>. You read what the job may do before it starts, and it is tried out on made-up work before it may write anything (see <a href="/agents/">Jobs</a>).</p>
 
-<ol class="steps">
-<li>
-<h3>Declare one</h3>
-<p>A <em>retrieval</em> agent answers questions from published content and cannot write anything. It is where most agents should start.</p>
-<pre><code>quilzo agent new help-desk --kind retrieval</code></pre>
-<pre class="out"><code>declared help-desk (retrieval)
-  Answer questions using published content only.
-  capabilities  read_page, list_pages, search_pages, similar_pages
-  autonomy      propose</code></pre>
-</li>
-<li>
-<h3>Run it without a model</h3>
-<p>With no model, a run tries each capability once. It shows what the store answers and what the gate allows, which makes it a cheap first test.</p>
-<pre><code>quilzo agent run help-desk</code></pre>
-</li>
-<li>
-<h3>Connect a model and ask it something</h3>
-<p>Point Quilzo at any OpenAI-compatible endpoint, and name a model it serves. A local model through Ollama is enough; nothing leaves the machine.</p>
-<pre><code>export QUILZO_MODEL_URL=http://127.0.0.1:11434/v1
-export QUILZO_MODEL=MODEL
-quilzo agent run --model help-desk "Can I return an opened bottle of ink?"</code></pre>
-<p>The model picks each step from the agent's declared capabilities and cannot add to them. Every run is kept, and you can read it step by step:</p>
-<pre><code>quilzo agent runs
-quilzo agent trace RUN</code></pre>
-<pre class="out"><code>help-desk  complete  Can I return an opened bottle of ink?
-   1  search_pages   done   1 page(s) match, best first: returns
-   2  read_page      done   body: Thirty days, unused, and we pay the postage back. Ink is the exception…
-   3  finished       done   done</code></pre>
-</li>
-</ol>
-
-<h2 id="publish">Publish the site</h2>
-<p>The public site is a second process with no editing surface, so the part facing the internet cannot change anything.</p>
-<pre><code>quilzo site --addr 127.0.0.1:8081</code></pre>
-<figure class="shot"><img src="/images/start/site.webp" alt="The Marginalia demo shop's home page as the public site serves it"><figcaption>The demo shop, served by <code>quilzo site</code>.</figcaption></figure>
+<h2 id="step-by-step">The same, a step at a time</h2>
+<p><code>quilzo start</code> does all of this for you. On a server, or in a script, each step is a command of its own:</p>
+<pre><code>quilzo init --admin you            # makes the store, and prints a link that adds your passkey, once
+quilzo serve --open                # the admin, on http://localhost:8080
+quilzo site --addr 127.0.0.1:8081  # the public site, a second process that can change nothing
+quilzo token issue you --principal you --role admin   # for the command line</code></pre>
+<p>The token is printed once, and only its hash is stored. Save it to <code>~/.quilzo/token</code> with mode 0600, or give it as <code>QUILZO_TOKEN</code>. If you lose it, issue another and revoke the first with <code>quilzo token revoke ID</code>. <code>quilzo demo</code> installs an example shop to look around in, and <code>quilzo demo remove</code> takes it out again.</p>
 
 <h2 id="three-ways-in">Three ways in, one set of rules</h2>
-<p>Everything is reachable from the admin, from the command line (<code>quilzo help</code> lists every command, and each one takes <code>--json</code>), and from the agent interface over MCP. A rule enforced in one of them is enforced in all three, because they share one code path.</p>
-<p>Asking any command for help, with <code>-h</code>, <code>-help</code> or <code>--help</code>, one dash or two, with or without a value, prints its help and does nothing else: <code>quilzo init --help</code> makes no store.</p>
+<p>Everything is in the admin, on the command line (<code>quilzo help</code> lists every command, and each takes <code>--json</code>), and in the <a href="/agent-interface/">agent interface</a> over MCP. A rule enforced in one is enforced in all three, because they share one code path.</p>
 
 <section class="see-also">
-<h2 id="next">Where to go next</h2>
+<h2 id="next">Next</h2>
 <ul class="cards">
-<li><a class="card" href="/agents/"><span class="card-icon"><icon name="agents"></icon></span><h3 class="card-title">Build an AI agent</h3><p>Declare one in the admin, have it ask before it acts, and read its runs.</p></a></li>
-<li><a class="card" href="/models/"><span class="card-icon"><icon name="models"></icon></span><h3 class="card-title">Connect models</h3><p>Routes, budgets in money, and personal data kept out of prompts.</p></a></li>
-<li><a class="card" href="/chatbots/"><span class="card-icon"><icon name="assistants"></icon></span><h3 class="card-title">Add a chatbot</h3><p>Answers from your published pages, with a citation on every sentence.</p></a></li>
-<li><a class="card" href="/install/"><span class="card-icon"><icon name="download"></icon></span><h3 class="card-title">Run it in production</h3><p>TLS, two processes, a service account, backups and upgrades.</p></a></li>
+<li><a class="card" href="/assistant/"><span class="card-icon"><icon name="assist"></icon></span><h3 class="card-title">The assistant</h3><p>How to work with it, and what it does by itself.</p></a></li>
+<li><a class="card" href="/design/"><span class="card-icon"><icon name="design"></icon></span><h3 class="card-title">Design</h3><p>A look, a picture you admire, or a design of your own.</p></a></li>
+<li><a class="card" href="/app-data/"><span class="card-icon"><icon name="types"></icon></span><h3 class="card-title">An app people sign in to</h3><p>Orders, tasks and bookings, and who sees which field.</p></a></li>
+<li><a class="card" href="/online/"><span class="card-icon"><icon name="rocket_launch"></icon></span><h3 class="card-title">Put it online</h3><p>Your own Cloudflare account, in a minute or two.</p></a></li>
 </ul>
 </section>

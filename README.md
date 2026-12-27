@@ -2,9 +2,9 @@
 
 # quilzo.github.io
 
-The manual for [Quilzo](https://github.com/Quilzo/Quilzo), the self-hosted AI
-agent platform: a control plane, an agent studio, a CMS and chatbots in one Go
-binary. It is published at **[quilzo.github.io](https://quilzo.github.io)**.
+The manual for [Quilzo](https://github.com/Quilzo/Quilzo), the web app builder
+with one AI agent that builds your site or app, then does its daily work. It is
+published at **[quilzo.github.io](https://quilzo.github.io)**.
 
 A guide per page, each with steps taken in a real store and screenshots of the
 screens it describes, in the admin's own Material 3 Expressive design. Every
@@ -17,6 +17,7 @@ src/pages/*.html   one guide each: a header comment, then the body
 src/nav.txt        the menu, in order
 src/layout.html    the frame around every page
 src/legacy.txt     the old one-page manual's anchors, and where each moved
+src/moved.txt      pages that are gone, and the page to read instead
 assets/            the stylesheet, the one script, the font and the icons
 images/            screenshots, as WebP, one folder per guide
 gen/               the generator: Go, standard library only

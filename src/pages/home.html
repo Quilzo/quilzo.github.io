@@ -1,125 +1,133 @@
 <!--
 title: Quilzo manual
-seo: Quilzo: the self-hosted AI agent platform
-description: The self-hosted AI agent platform: a control plane, an agent studio, a CMS and chatbots in one Go binary.
-lead: The manual for Quilzo, the self-hosted AI agent platform: a control plane, an agent studio, a CMS and chatbots in one Go binary.
+seo: Quilzo manual: the AI agent that builds web apps
+description: The manual for Quilzo, the free, open-source web app builder with one AI agent that builds your site or app, then does its daily work within limits.
+lead: One AI agent builds your web app, then does its daily work, within limits it can't talk its way past.
 icon: start
-updated: 2026-12-03
+image: /images/demo/film.jpg
+updated: 2026-12-27
 -->
 <section class="hero">
-  <p class="eyebrow"><icon name="code"></icon>Open source · self-hosted · one binary, no dependencies</p>
-  <h1>AI agents, with a <em>person</em> in charge</h1>
-  <p class="lead">Build AI agents in the agent studio, run them, and publish the website and the chatbots they work on, from one self-hosted binary. Every agent has an identity, a policy, a budget and a signed record, whichever model or sandbox it runs on, and a person approves the actions that matter. Around the agents: a website builder with themes, forms, bookings, newsletters, payments and events, chatbots that cite their sources, an MCP gateway, AI compliance evidence and a shield that defends it all. Agents you built elsewhere come in with their instructions, model and tools.</p>
+  <p class="eyebrow"><icon name="code"></icon>Free · open source · one program</p>
+  <h1>It builds your web app. Then it does <em>the work.</em></h1>
+  <p class="lead">Tell one assistant what you want, in your own words. It makes the pages, the forms and the parts your customers sign in to, and you publish them. Then it answers, books, writes and sorts, within limits it can't talk its way past.</p>
   <div class="actions">
-    <a class="btn" href="/start/"><icon name="arrow_forward"></icon>Get started in ten minutes</a>
-    <a class="btn btn-tonal" href="/demo/">Watch the demo</a>
-    <a class="btn btn-tonal" href="/agents/">Build an AI agent</a>
-    <a class="btn btn-outlined" href="https://github.com/Quilzo/Quilzo"><icon name="code"></icon>Source on GitHub</a>
+    <a class="btn" href="/start/"><icon name="arrow_forward"></icon>Start in a minute</a>
+    <a class="btn btn-tonal" href="/demo/">Watch the film</a>
+    <a class="btn btn-tonal" href="/compare/">How it compares</a>
+    <a class="btn btn-outlined" href="https://quilzo.io/download/"><icon name="download"></icon>Download</a>
   </div>
 </section>
-<figure class="hero-shot"><video autoplay muted playsinline controls width="1920" height="1080" poster="/images/demo/start.jpg"><source src="/media/quilzo-demo.mp4" type="video/mp4"><a href="/demo/">Watch the demonstration</a></video><figcaption><a href="/demo/">Four and a half minutes, recorded live</a>: an agent held for a person, hijacked and refused, and every step proved. Turn the sound on for the narration.</figcaption></figure>
+<figure class="hero-shot"><a href="/demo/"><img src="/images/demo/film.webp" alt="It builds your web app. Then it does the work. Quill, a puppy with a blue collar, beside the words. Watch: 9 minutes"></a><figcaption><a href="/demo/">Quill shows you round, in nine minutes.</a></figcaption></figure>
 <section class="home-section" id="why">
-<h2 id="why-title">A declaration, not a prompt</h2>
-<p>Most agent frameworks give a model your tools and a system prompt asking it to behave. Quilzo starts from the other end: the model never holds the authority.</p>
+<h2 id="why-title">Why this one</h2>
 <div class="pillars">
-<div class="pillar"><h3>Limits enforced outside the model</h3><p>Each agent declares what it may do, read and spend, and one gate enforces it on every action. A hijacked agent still cannot do anything it did not declare.</p></div>
-<div class="pillar"><h3>A person decides what matters</h3><p>Capabilities marked ask first stop the run until somebody approves the exact call. Autonomy is earned through evaluations with planted instructions.</p></div>
-<div class="pillar"><h3>Every action is provable</h3><p>Runs, app calls and forgotten memory come with receipts proved against a log head signed with Ed25519 and ML-DSA, checkable by anybody.</p></div>
+<div class="pillar"><h3>One place, no plugins</h3><p>Forms, bookings, a shop, a newsletter, chatbots, accounts and analytics are parts of one program. It has no third-party code.</p></div>
+<div class="pillar"><h3>Yours, wherever it runs</h3><p>On your computer, or on your own Cloudflare account. One file holds everything, with every version.</p></div>
+<div class="pillar"><h3>Limits that hold</h3><p>What the agent may do is held by the program, not by asking the model nicely. A person says yes to what matters, and a signed log keeps the rest.</p></div>
 </div>
 </section>
 <section class="home-section" id="get-started">
 <h2 id="get-started-title">Get started</h2>
 <ul class="cards">
-<li><a class="card" href="/start/"><span class="card-icon"><icon name="start"></icon></span><h3 id="card-start" class="card-title">Get started</h3><p>From nothing to a running admin, a published site and your first agent, in the order Quilzo needs them.</p></a></li>
+<li><a class="card" href="/start/"><span class="card-icon"><icon name="start"></icon></span><h3 id="card-start" class="card-title">Get started</h3><p>Open one file, say what you want, and press Publish.</p></a></li>
+<li><a class="card" href="/demo/"><span class="card-icon"><icon name="media"></icon></span><h3 id="card-demo" class="card-title">Watch the film</h3><p>Nine minutes. Quill the puppy sets it up, builds a bakery its site and its app, and shows who keeps an eye on it.</p></a></li>
+<li><a class="card" href="/compare/"><span class="card-icon"><icon name="fact_check"></icon></span><h3 id="card-compare" class="card-title">How it compares</h3><p>What each one says about itself, with a link to where it says so, and what you get here.</p></a></li>
+<li><a class="card" href="/online/"><span class="card-icon"><icon name="rocket_launch"></icon></span><h3 id="card-online" class="card-title">Put it online</h3><p>Your own account, one press, and open to everybody with your computer switched off.</p></a></li>
 <li><a class="card" href="/install/"><span class="card-icon"><icon name="download"></icon></span><h3 id="card-install" class="card-title">Install and run it</h3><p>Get the program, check it came from this project, and run it the way it is meant to be run.</p></a></li>
 <li><a class="card" href="/concepts/"><span class="card-icon"><icon name="section-reference"></icon></span><h3 id="card-concepts" class="card-title">Glossary</h3><p>Short definitions of the terms this manual uses, from agents to the content store.</p></a></li>
 </ul>
 </section>
-<section class="home-section" id="ai-agents">
-<h2 id="ai-agents-title">AI agents</h2>
+<section class="home-section" id="your-site-and-your-app">
+<h2 id="your-site-and-your-app-title">Your site and your app</h2>
 <ul class="cards">
-<li><a class="card" href="/agents/"><span class="card-icon"><icon name="agents"></icon></span><h3 id="card-agents" class="card-title">Build an agent</h3><p>Declare what an agent may do, decide which actions wait for a person, and read every run afterwards.</p></a></li>
-<li><a class="card" href="/agent-limits/"><span class="card-icon"><icon name="rule"></icon></span><h3 id="card-agent-limits" class="card-title">Limits that hold</h3><p>The declaration is enforced by code outside the model, so it holds however the model is persuaded.</p></a></li>
-<li><a class="card" href="/agent-identity/"><span class="card-icon"><icon name="badge"></icon></span><h3 id="card-agent-identity" class="card-title">Identity and receipts</h3><p>Every agent is a principal of its own, a person answers for it, and every run can be proved to somebody who does not trust you.</p></a></li>
-<li><a class="card" href="/evals/"><span class="card-icon"><icon name="labs"></icon></span><h3 id="card-evals" class="card-title">Evaluate agents</h3><p>Test sets from real runs, each case run k times, and every case run again with somebody trying to steer the agent.</p></a></li>
-<li><a class="card" href="/programs/"><span class="card-icon"><icon name="deployed_code"></icon></span><h3 id="card-programs" class="card-title">Programs in a box</h3><p>When an agent's own program decides instead of a model, Quilzo runs it in a box and hands in only what the declaration allows.</p></a></li>
-<li><a class="card" href="/memory/"><span class="card-icon"><icon name="memory"></icon></span><h3 id="card-memory" class="card-title">Memory</h3><p>What an agent learns about a person is theirs to see, correct and remove, and what it learnt from somebody else's words waits for a person.</p></a></li>
-</ul>
-</section>
-<section class="home-section" id="models-and-chatbots">
-<h2 id="models-and-chatbots-title">Models and chatbots</h2>
-<ul class="cards">
-<li><a class="card" href="/models/"><span class="card-icon"><icon name="models"></icon></span><h3 id="card-models" class="card-title">Models and the gateway</h3><p>One gateway for every model call: which model answers, what each caller may spend, and what may leave in a prompt.</p></a></li>
-<li><a class="card" href="/chatbots/"><span class="card-icon"><icon name="assistants"></icon></span><h3 id="card-chatbots" class="card-title">Chatbots</h3><p>Answers from what you have published, a citation on every sentence, and a person when the visitor wants one.</p></a></li>
-<li><a class="card" href="/chatbot-safety/"><span class="card-icon"><icon name="security"></icon></span><h3 id="card-chatbot-safety" class="card-title">Prompt injection in RAG</h3><p>Four layers between a planted instruction and a visitor, each one working without the others.</p></a></li>
-<li><a class="card" href="/assistant/"><span class="card-icon"><icon name="assist"></icon></span><h3 id="card-assistant" class="card-title">Assistant and decisions</h3><p>A model that proposes pages for a person to accept, and one that answers fixed questions and hands the uncertain ones to a person.</p></a></li>
-</ul>
-</section>
-<section class="home-section" id="connect">
-<h2 id="connect-title">Connect</h2>
-<ul class="cards">
-<li><a class="card" href="/agent-interface/"><span class="card-icon"><icon name="apps"></icon></span><h3 id="card-agent-interface" class="card-title">Connect AI apps (MCP)</h3><p>Quilzo's operations for any agent or AI app, with each app acting for one person, with their access and no more.</p></a></li>
-<li><a class="card" href="/integrations/"><span class="card-icon"><icon name="integrations"></icon></span><h3 id="card-integrations" class="card-title">Tools and the MCP gateway</h3><p>Agents call only the tools a person agreed to, as those tools were on the day they agreed, and other vendors' agents reach your tool servers only through Quilzo.</p></a></li>
-<li><a class="card" href="/a2a/"><span class="card-icon"><icon name="handshake"></icon></span><h3 id="card-a2a" class="card-title">A2A</h3><p>Tell other agents what yours may do, and take their tasks under your own rules.</p></a></li>
-<li><a class="card" href="/fleet/"><span class="card-icon"><icon name="fleet"></icon></span><h3 id="card-fleet" class="card-title">The fleet</h3><p>Every agent, app, tool server and model route, who answers for each, and what nobody registered.</p></a></li>
-<li><a class="card" href="/api/"><span class="card-icon"><icon name="playground"></icon></span><h3 id="card-api" class="card-title">API and command line</h3><p>The content API for applications, and the command line for scripts, pipelines and agents.</p></a></li>
-</ul>
-</section>
-<section class="home-section" id="content">
-<h2 id="content-title">Content</h2>
-<ul class="cards">
+<li><a class="card" href="/assistant/"><span class="card-icon"><icon name="assist"></icon></span><h3 id="card-assistant" class="card-title">The assistant</h3><p>Say what you want, see it beside the conversation, and publish when you like it.</p></a></li>
+<li><a class="card" href="/site/"><span class="card-icon"><icon name="design"></icon></span><h3 id="card-site" class="card-title">Build a site</h3><p>Say what the site is for. Quilzo builds all of it, leaves blank every fact only you know, and publishes nothing until you fill those in.</p></a></li>
+<li><a class="card" href="/make/"><span class="card-icon"><icon name="make"></icon></span><h3 id="card-make" class="card-title">Make</h3><p>A feature is one package: read what it can do, install it as one decision, and take it back as one.</p></a></li>
+<li><a class="card" href="/bring/"><span class="card-icon"><icon name="transfer"></icon></span><h3 id="card-bring" class="card-title">Bring your site</h3><p>Give Quilzo your old site's address, or the file it exported. It reads the site the way a careful visitor would and hands you all of it as one package to read before anything changes.</p></a></li>
 <li><a class="card" href="/pages/"><span class="card-icon"><icon name="pages"></icon></span><h3 id="card-pages" class="card-title">Pages</h3><p>Pages are fields, not markup, and every version of every page is kept.</p></a></li>
+<li><a class="card" href="/design/"><span class="card-icon"><icon name="design"></icon></span><h3 id="card-design" class="card-title">Design</h3><p>A theme from one colour, contrast checked, in a template language that cannot run code.</p></a></li>
+<li><a class="card" href="/skills/"><span class="card-icon"><icon name="checklist"></icon></span><h3 id="card-skills" class="card-title">Skills and rules</h3><p>A skill says how work is done here. A rule says what always or never happens.</p></a></li>
+<li><a class="card" href="/app-data/"><span class="card-icon"><icon name="types"></icon></span><h3 id="card-app-data" class="card-title">App data</h3><p>Orders, tasks, claims: each record has an owner, and rules say who sees which field.</p></a></li>
+<li><a class="card" href="/phone/"><span class="card-icon"><icon name="home"></icon></span><h3 id="card-phone" class="card-title">Get the app on a phone</h3><p>It installs from the browser, reads offline, and moves like an app made for the device.</p></a></li>
 <li><a class="card" href="/types/"><span class="card-icon"><icon name="types"></icon></span><h3 id="card-types" class="card-title">Types and records</h3><p>A type says which fields a page must have, and every surface checks it.</p></a></li>
 <li><a class="card" href="/structure/"><span class="card-icon"><icon name="structure"></icon></span><h3 id="card-structure" class="card-title">Structure and listings</h3><p>Declared queries, navigation that resolves, and vocabularies with defined terms.</p></a></li>
 <li><a class="card" href="/forms/"><span class="card-icon"><icon name="forms"></icon></span><h3 id="card-forms" class="card-title">Forms</h3><p>Forms the public site can write and never read back, kept only as long as declared.</p></a></li>
+<li><a class="card" href="/blog/"><span class="card-icon"><icon name="article"></icon></span><h3 id="card-blog" class="card-title">Blog</h3><p>Write a post with its title, the day it went out and its words. The blog lists it newest first, gives it a page of its own that keeps working however many come after it, and puts it in the site's feed.</p></a></li>
+<li><a class="card" href="/events/"><span class="card-icon"><icon name="event"></icon></span><h3 id="card-events" class="card-title">Events</h3><p>Add an event with its date, time and place. The site lists it, gives it a page, puts it in a calendar visitors can subscribe to, and takes it off when it is over, with nothing to publish.</p></a></li>
+<li><a class="card" href="/bookings/"><span class="card-icon"><icon name="bookings"></icon></span><h3 id="card-bookings" class="card-title">Bookings</h3><p>Say when you are open and what can be booked. Any page can offer the free times, and a visitor books, adds it to their calendar and can cancel, with no script and no account.</p></a></li>
+<li><a class="card" href="/newsletter/"><span class="card-icon"><icon name="newsletter"></icon></span><h3 id="card-newsletter" class="card-title">Newsletter</h3><p>A page takes sign-ups, each address says yes from its own inbox, and an issue is a page you have published, sent to everybody who did.</p></a></li>
 <li><a class="card" href="/media/"><span class="card-icon"><icon name="media"></icon></span><h3 id="card-media" class="card-title">Media</h3><p>Uploads checked on the way in, originals kept, and where each picture came from recorded.</p></a></li>
-<li><a class="card" href="/design/"><span class="card-icon"><icon name="design"></icon></span><h3 id="card-design" class="card-title">Design</h3><p>A theme from one colour, contrast checked, in a template language that cannot run code.</p></a></li>
 <li><a class="card" href="/languages/"><span class="card-icon"><icon name="languages"></icon></span><h3 id="card-languages" class="card-title">Languages</h3><p>Locales, and which translations are stale or missing.</p></a></li>
 <li><a class="card" href="/members/"><span class="card-icon"><icon name="members"></icon></span><h3 id="card-members" class="card-title">Members and boards</h3><p>Accounts for visitors, with passkeys and no passwords, and boards they can write on.</p></a></li>
+<li><a class="card" href="/chatbots/"><span class="card-icon"><icon name="assistants"></icon></span><h3 id="card-chatbots" class="card-title">Chatbots</h3><p>Answers from what you have published, a citation on every sentence, and a person when the visitor wants one.</p></a></li>
+<li><a class="card" href="/chatbot-safety/"><span class="card-icon"><icon name="security"></icon></span><h3 id="card-chatbot-safety" class="card-title">Prompt injection in RAG</h3><p>Four layers between a planted instruction and a visitor, each one working without the others.</p></a></li>
+<li><a class="card" href="/scripts/"><span class="card-icon"><icon name="code"></icon></span><h3 id="card-scripts" class="card-title">Scripts</h3><p>A calculator, a map, a widget: each says what it does, a person approves it, and the browser holds it to that.</p></a></li>
+<li><a class="card" href="/selling/"><span class="card-icon"><icon name="selling"></icon></span><h3 id="card-selling" class="card-title">Payments</h3><p>A Buy button beside every product that can be bought, charging exactly the price the page shows, with the card and the order kept by the provider and not here.</p></a></li>
 </ul>
 </section>
-<section class="home-section" id="release">
-<h2 id="release-title">Release</h2>
+<section class="home-section" id="jobs-and-agents">
+<h2 id="jobs-and-agents-title">Jobs and agents</h2>
 <ul class="cards">
+<li><a class="card" href="/agents/"><span class="card-icon"><icon name="agents"></icon></span><h3 id="card-agents" class="card-title">Jobs</h3><p>Ask for work in a sentence, decide what waits for a person, and read every run afterwards.</p></a></li>
+<li><a class="card" href="/agent-limits/"><span class="card-icon"><icon name="rule"></icon></span><h3 id="card-agent-limits" class="card-title">Limits that hold</h3><p>The declaration is enforced by code outside the model, so it holds however the model is persuaded.</p></a></li>
+<li><a class="card" href="/evals/"><span class="card-icon"><icon name="labs"></icon></span><h3 id="card-evals" class="card-title">Evaluate agents</h3><p>Test sets from real runs, each case run k times, and every case run again with somebody trying to steer the agent.</p></a></li>
+<li><a class="card" href="/memory/"><span class="card-icon"><icon name="memory"></icon></span><h3 id="card-memory" class="card-title">Memory</h3><p>What an agent learns about a person is theirs to see, correct and remove, and what it learnt from somebody else's words waits for a person.</p></a></li>
+<li><a class="card" href="/agent-identity/"><span class="card-icon"><icon name="badge"></icon></span><h3 id="card-agent-identity" class="card-title">Identity and receipts</h3><p>Every agent is a principal of its own, a person answers for it, and every run can be proved to somebody who does not trust you.</p></a></li>
+<li><a class="card" href="/payments/"><span class="card-icon"><icon name="agents"></icon></span><h3 id="card-payments" class="card-title">Agents that pay</h3><p>An agent pays only who a person named, only as much as they allowed, and every payment leaves a receipt.</p></a></li>
+<li><a class="card" href="/programs/"><span class="card-icon"><icon name="deployed_code"></icon></span><h3 id="card-programs" class="card-title">Programs in a box</h3><p>When an agent's own program decides instead of a model, Quilzo runs it in a box and hands in only what the declaration allows.</p></a></li>
+<li><a class="card" href="/browser/"><span class="card-icon"><icon name="travel_explore"></icon></span><h3 id="card-browser" class="card-title">An agent's browser</h3><p>An agent can open pages, fill in forms and sign in, in a browser Quilzo runs in its box and drives for it, one checked action at a time.</p></a></li>
+<li><a class="card" href="/workspace/"><span class="card-icon"><icon name="terminal"></icon></span><h3 id="card-workspace" class="card-title">A workspace and commands</h3><p>An agent can read and write files in a folder of its own and run the programs you name, one command at a time, each in a sandbox that ends when the command does.</p></a></li>
+<li><a class="card" href="/meetings/"><span class="card-icon"><icon name="forum"></icon></span><h3 id="card-meetings" class="card-title">Meetings</h3><p>Bring a transcript. Nobody is read until they agree, and every line names the words it came from.</p></a></li>
+<li><a class="card" href="/research/"><span class="card-icon"><icon name="research"></icon></span><h3 id="card-research" class="card-title">Research</h3><p>A report whose every number is linked to the code that produced it, and whose every citation is a work that exists and says what the sentence claims.</p></a></li>
+<li><a class="card" href="/evolve/"><span class="card-icon"><icon name="research"></icon></span><h3 id="card-evolve" class="card-title">Evolve</h3><p>A model proposes changes, each program runs in a box, and an evaluator it cannot reach decides which survive.</p></a></li>
+</ul>
+</section>
+<section class="home-section" id="models-and-connections">
+<h2 id="models-and-connections-title">Models and connections</h2>
+<ul class="cards">
+<li><a class="card" href="/models/"><span class="card-icon"><icon name="models"></icon></span><h3 id="card-models" class="card-title">Models and the gateway</h3><p>One gateway for every model call: which model answers, what each caller may spend, and what may leave in a prompt.</p></a></li>
+<li><a class="card" href="/integrations/"><span class="card-icon"><icon name="integrations"></icon></span><h3 id="card-integrations" class="card-title">Tools and the MCP gateway</h3><p>Agents call only the tools a person agreed to, as those tools were on the day they agreed, and other vendors' agents reach your tool servers only through Quilzo.</p></a></li>
+<li><a class="card" href="/agent-interface/"><span class="card-icon"><icon name="apps"></icon></span><h3 id="card-agent-interface" class="card-title">Connect AI apps (MCP)</h3><p>Quilzo's operations for any agent or AI app, with each app acting for one person, with their access and no more.</p></a></li>
+<li><a class="card" href="/frameworks/"><span class="card-icon"><icon name="integrations"></icon></span><h3 id="card-frameworks" class="card-title">Agent frameworks</h3><p>AI agents built in any framework reach your tools and your models through Quilzo, and only as your declarations allow.</p></a></li>
+<li><a class="card" href="/a2a/"><span class="card-icon"><icon name="handshake"></icon></span><h3 id="card-a2a" class="card-title">A2A</h3><p>Tell other agents what yours may do, and take their tasks under your own rules.</p></a></li>
+<li><a class="card" href="/api/"><span class="card-icon"><icon name="playground"></icon></span><h3 id="card-api" class="card-title">API and command line</h3><p>The content API for applications, and the command line for scripts, pipelines and agents.</p></a></li>
+</ul>
+</section>
+<section class="home-section" id="publish-and-grow">
+<h2 id="publish-and-grow-title">Publish and grow</h2>
+<ul class="cards">
+<li><a class="card" href="/today/"><span class="card-icon"><icon name="today"></icon></span><h3 id="card-today" class="card-title">Today</h3><p>What is waiting for you, then what is happening in the parts of the store you work in.</p></a></li>
 <li><a class="card" href="/publishing/"><span class="card-icon"><icon name="publishing"></icon></span><h3 id="card-publishing" class="card-title">Publish</h3><p>Publishing moves a pointer, so it cannot half-complete and rolling back is instant.</p></a></li>
 <li><a class="card" href="/growth/"><span class="card-icon"><icon name="analytics"></icon></span><h3 id="card-growth" class="card-title">Analytics and experiments</h3><p>Measure without cookies, test without scripts, and personalise without profiles.</p></a></li>
+<li><a class="card" href="/shopping-agents/"><span class="card-icon"><icon name="inventory_2"></icon></span><h3 id="card-shopping-agents" class="card-title">Shopping agents</h3><p>Shopping agents search the shop's catalogue and read its prices from the records you publish, and nothing else.</p></a></li>
+<li><a class="card" href="/visiting-agents/"><span class="card-icon"><icon name="apps"></icon></span><h3 id="card-visiting-agents" class="card-title">Visiting agents</h3><p>More visitors arrive through an agent. Your site answers them as data, and lets their agent fill in a form for them while the visitor stays the one who sends it.</p></a></li>
 <li><a class="card" href="/transfer/"><span class="card-icon"><icon name="transfer"></icon></span><h3 id="card-transfer" class="card-title">Import and export</h3><p>No lock-in, and how that is proved: every way out and in.</p></a></li>
 </ul>
 </section>
-<section class="home-section" id="protection">
-<h2 id="protection-title">Protection</h2>
-<ul class="cards">
-<li><a class="card" href="/shield/"><span class="card-icon"><icon name="shield"></icon></span><h3 id="card-shield" class="card-title">The shield</h3><p>Decided beforehand, acting at once, and every protection ends by itself.</p></a></li>
-<li><a class="card" href="/signins/"><span class="card-icon"><icon name="automations"></icon></span><h3 id="card-signins" class="card-title">Sign-ins</h3><p>A sign-in that does not look like its person waits until they prove it is them.</p></a></li>
-<li><a class="card" href="/integrations/#stream"><span class="card-icon"><icon name="feeds"></icon></span><h3 id="card-stream" class="card-title">The audit log, streamed</h3><p>Signed OCSF batches to your SIEM as the log is written, provably complete and unchanged.</p></a></li>
-</ul>
-</section>
-<section class="home-section" id="compliance-and-audit">
-<h2 id="compliance-and-audit-title">Compliance and audit</h2>
+<section class="home-section" id="security-and-evidence">
+<h2 id="security-and-evidence-title">Security and evidence</h2>
 <ul class="cards">
 <li><a class="card" href="/security/"><span class="card-icon"><icon name="security"></icon></span><h3 id="card-security" class="card-title">Security posture</h3><p>Continuous checks of this deployment, read as the frameworks you answer to.</p></a></li>
+<li><a class="card" href="/shield/"><span class="card-icon"><icon name="shield"></icon></span><h3 id="card-shield" class="card-title">The shield</h3><p>Decided beforehand, acting at once, and every protection ends by itself.</p></a></li>
+<li><a class="card" href="/signins/"><span class="card-icon"><icon name="automations"></icon></span><h3 id="card-signins" class="card-title">Sign-ins</h3><p>A sign-in that does not look like its person waits until they prove it is them.</p></a></li>
+<li><a class="card" href="/logging/"><span class="card-icon"><icon name="logs"></icon></span><h3 id="card-logging" class="card-title">The audit log</h3><p>Every action recorded, chained, signed and provable entry by entry.</p></a></li>
+<li><a class="card" href="/provenance/"><span class="card-icon"><icon name="provenance"></icon></span><h3 id="card-provenance" class="card-title">Provenance</h3><p>Who or what wrote each page, and the mark AI-generated content carries.</p></a></li>
 <li><a class="card" href="/ai-evidence/"><span class="card-icon"><icon name="fact_check"></icon></span><h3 id="card-ai-evidence" class="card-title">AI evidence</h3><p>The duties, each with evidence from what your AI actually did, and what is still yours to show.</p></a></li>
 <li><a class="card" href="/compliance/"><span class="card-icon"><icon name="gavel"></icon></span><h3 id="card-compliance" class="card-title">Evidence for assessment</h3><p>What Quilzo does for each control, who does the rest, and evidence an auditor can check.</p></a></li>
-<li><a class="card" href="/provenance/"><span class="card-icon"><icon name="provenance"></icon></span><h3 id="card-provenance" class="card-title">Provenance</h3><p>Who or what wrote each page, and the mark AI-generated content carries.</p></a></li>
-<li><a class="card" href="/logging/"><span class="card-icon"><icon name="logs"></icon></span><h3 id="card-logging" class="card-title">The audit log</h3><p>Every action recorded, chained, signed and provable entry by entry.</p></a></li>
 <li><a class="card" href="/privacy/"><span class="card-icon"><icon name="privacy_tip"></icon></span><h3 id="card-privacy" class="card-title">Privacy</h3><p>What is kept about people, for how long, and how it goes.</p></a></li>
 </ul>
 </section>
-<section class="home-section" id="administration">
-<h2 id="administration-title">Administration</h2>
+<section class="home-section" id="people-and-settings">
+<h2 id="people-and-settings-title">People and settings</h2>
 <ul class="cards">
 <li><a class="card" href="/people/"><span class="card-icon"><icon name="people"></icon></span><h3 id="card-people" class="card-title">People and access</h3><p>Who may do what, where, and until when.</p></a></li>
+<li><a class="card" href="/passkeys/"><span class="card-icon"><icon name="passkeys"></icon></span><h3 id="card-passkeys" class="card-title">Passkeys and tokens</h3><p>Passkeys for people, scoped tokens for programs, and sessions that end.</p></a></li>
 <li><a class="card" href="/sso/"><span class="card-icon"><icon name="sso"></icon></span><h3 id="card-sso" class="card-title">Single sign-on</h3><p>Sign in through the identity provider you already run.</p></a></li>
 <li><a class="card" href="/provisioning/"><span class="card-icon"><icon name="provisioning"></icon></span><h3 id="card-provisioning" class="card-title">Provisioning</h3><p>People kept in step by the identity provider, including when they leave.</p></a></li>
-<li><a class="card" href="/passkeys/"><span class="card-icon"><icon name="passkeys"></icon></span><h3 id="card-passkeys" class="card-title">Passkeys and tokens</h3><p>Passkeys for people, scoped tokens for programs, and sessions that end.</p></a></li>
+<li><a class="card" href="/credentials/"><span class="card-icon"><icon name="access"></icon></span><h3 id="card-credentials" class="card-title">Program credentials</h3><p>A program holds as little as it can, for as short as it can, and a copy is useless without its key.</p></a></li>
 <li><a class="card" href="/settings/"><span class="card-icon"><icon name="settings"></icon></span><h3 id="card-settings" class="card-title">Settings and network</h3><p>Every setting explained, and every connection this program makes named.</p></a></li>
 <li><a class="card" href="/isolated/"><span class="card-icon"><icon name="wifi_off"></icon></span><h3 id="card-isolated" class="card-title">Isolated networks</h3><p>No connection leaves the host, and what crosses the gap is recorded and checked.</p></a></li>
-</ul>
-</section>
-<section class="home-section" id="more">
-<h2 id="more-title">More</h2>
-<ul class="cards">
-<li><a class="card" href="/collaboration/"><span class="card-icon"><icon name="movie"></icon></span><h3 id="card-collaboration" class="card-title">Screens (experimental)</h3><p>What a shared screen costs, measured from the command line, and recording the screen into the media library.</p></a></li>
-<li><a class="card" href="/licence/"><span class="card-icon"><icon name="license"></icon></span><h3 id="card-licence" class="card-title">Licence</h3><p>Apache-2.0: use it, change it and ship it, in any product.</p></a></li>
+<li><a class="card" href="/licence/"><span class="card-icon"><icon name="license"></icon></span><h3 id="card-licence" class="card-title">Licence</h3><p>One licence, the Apache License 2.0, for the program and for this manual.</p></a></li>
 </ul>
 </section>

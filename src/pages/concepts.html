@@ -1,8 +1,8 @@
 <!--
 title: Glossary: AI agents, MCP, A2A and the words Quilzo uses
 short: Glossary
-seo: Glossary: AI agent control plane, MCP gateway, A2A and more
-description: What an AI agent control plane, an MCP gateway, A2A, prompt injection, human in the loop, earned autonomy and the other terms in this manual mean, in one place.
+seo: Glossary: AI agents, MCP, A2A, passkeys and more
+description: What an AI agent, a job, a skill, an MCP gateway, A2A, prompt injection, human in the loop, earned autonomy and the other terms in this manual mean, in one place.
 lead: Short definitions of the terms this manual uses, from agents to the content store.
 icon: section-reference
 updated: 2026-11-18
@@ -10,7 +10,10 @@ updated: 2026-11-18
 
 <h2 id="agents-and-ai">Agents and AI</h2>
 <dl class="glossary">
-<dt id="ai-agent-control-plane">AI agent control plane</dt><dd>The layer that decides what AI agents may do: identity, policy, budgets, approvals, and an audit trail of every action, enforced outside the model. Quilzo has one, self-hosted, beside its agent studio, its CMS and its chatbots.</dd>
+<dt id="assistant">Assistant</dt><dd>The one you talk to. It makes and changes your site and your app, in a draft. See <a href="/assistant/">The assistant</a>.</dd>
+<dt id="job">Job</dt><dd>Work the app does by itself: when it starts, how it works, and what it may do. See <a href="/agents/">Jobs</a>.</dd>
+<dt id="skill">Skill</dt><dd>How a kind of work is done here, written down once. See <a href="/skills/">Skills and rules</a>.</dd>
+<dt id="rule">Rule</dt><dd>What always or never happens here, held by the program for every agent.</dd>
 <dt id="ai-agent">AI agent</dt><dd>A program in which a model, or the agent's own code, chooses actions toward a goal. In Quilzo every agent has a declaration.</dd>
 <dt id="declaration">Declaration (manifest)</dt><dd>One JSON document saying what an agent is for, what it may do and read, how far it may go on its own and what one run may spend. The gate enforces it on every action. See <a href="/agents/">Build an agent</a>.</dd>
 <dt id="capability">Capability</dt><dd>An operation an agent may use, such as <code>read_page</code> or <code>write_page</code>. A model picks from the declared list and cannot add to it.</dd>
@@ -29,7 +32,7 @@ updated: 2026-11-18
 <dt id="mcp-gateway">MCP gateway</dt><dd>A control point between agents and MCP servers that decides each tool call. See <a href="/integrations/">The MCP gateway</a>.</dd>
 <dt id="tool-pinning">Tool pinning</dt><dd>Recording a hash of each approved tool's definition, so a tool the server later redefines is refused.</dd>
 <dt id="a2a">A2A (Agent2Agent)</dt><dd>The protocol agents use to describe themselves (an agent card) and hand each other tasks. See <a href="/a2a/">A2A</a>.</dd>
-<dt id="shadow-ai">Shadow AI</dt><dd>AI services people or programs use directly, outside the controls you run. See <a href="/fleet/">The fleet</a>.</dd>
+<dt id="shadow-ai">Shadow AI</dt><dd>AI services people or programs use directly, outside the controls you run. When an agent's own program reaches a model around the gateway, the Security screen says so and names the agent.</dd>
 <dt id="llm-gateway">Model (LLM) gateway</dt><dd>Where every model call goes: routes, budgets and the privacy guard. See <a href="/models/">Models</a>.</dd>
 </dl>
 <h2 id="content-and-access">Content and access</h2>

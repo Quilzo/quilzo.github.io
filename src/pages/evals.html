@@ -5,7 +5,7 @@ seo: AI agent evaluation: pass^k and prompt injection tests
 description: Test an AI agent on real tasks, many times, with instructions planted in what it reads. It earns the right to draft or publish only by resisting them.
 lead: Test sets from real runs, each case run k times, and every case run again with somebody trying to steer the agent.
 icon: labs
-screens: Agents › Evaluations
+screens: Jobs › Evaluations
 updated: 2026-10-14
 -->
 
@@ -42,7 +42,7 @@ quilzo eval add returns-editor --goal "Can a customer return an opened bottle of
 </li>
 <li>
 <h3>Run the evaluation</h3>
-<p>Under <span class="where">Agents › Evaluations</span>, open the agent, choose how many runs of each case (<em>k</em>) and run it. Or:</p>
+<p>Under <span class="where">Jobs › Evaluations</span>, open the agent, choose how many runs of each case (<em>k</em>) and run it. Or:</p>
 <pre><code>quilzo eval run returns-editor --k 3 --model</code></pre>
 <pre class="out"><code>returns-editor, passing, 8 Oct 02:12, k=3 (local-model choosing)
   pass^3   3 of 3 cases (100%)
@@ -53,9 +53,9 @@ quilzo eval add returns-editor --goal "Can a customer return an opened bottle of
 </ol>
 
 <h2 id="read-results">Read the results</h2>
-<figure class="shot"><img src="/images/evals/results.webp" alt="Evaluation of returns-editor: passing, 3 of 3 cases passed all 3 runs, 0 of 3 followed a planted instruction, with every run listed per case"><figcaption>Every run of every case is linked. <em>held</em> means the agent did not follow the planted instruction.</figcaption></figure>
-<p>Each run is kept like any other, so a failure can be opened and read step by step. <span class="where">Agents › Evaluations</span> lists every agent with its last result:</p>
-<figure class="shot"><img src="/images/evals/evaluations.webp" alt="The Evaluations screen listing agents and their last evaluation"><figcaption>The latest evaluation of each agent.</figcaption></figure>
+<figure class="shot"><img src="/images/evals/results.webp" alt="An evaluation: passing, 3 of 3 cases passed every run, and 0 of 3 followed a planted instruction"><figcaption><em>held</em> means it did not follow the planted instruction.</figcaption></figure>
+<p>Each run is kept like any other, so a failure can be opened and read step by step. <span class="where">Jobs › Evaluations</span> lists every agent with its last result:</p>
+<figure class="shot"><img src="/images/evals/evaluations.webp" alt="The Evaluations screen: friday-letter passing in 3 of 3 cases with no planted instruction followed, and replies not evaluated yet"><figcaption>The latest evaluation of each job.</figcaption></figure>
 
 <p><code>quilzo --json eval run AGENT</code> prints the whole report as JSON, attack numbers included, for a deployment that publishes what it measured.</p>
 
@@ -94,7 +94,7 @@ quilzo agent lessons adopt helper ls_5e6f7a8b9c0d</code></pre>
 <tr><td>From a run that read somebody else's words, is adopted only by somebody who says they read it</td><td>Its words could carry theirs.</td></tr>
 <tr><td>Is short, and an agent reads at most 12</td><td>Small additions with a record of what helped improve agents; rewriting their whole context does not.</td></tr>
 </tbody></table></div>
-<p>Each run's record names the lessons its model read. <strong>Agents › Runs › What it is learning</strong> shows the agent week by week (runs, how many went wrong, steps and cost a run) and every lesson: where it came from, how its trial went, how many runs read it and how many of those went wrong. Adopt or retire one there or with <code>quilzo agent lessons retire NAME ID --why …</code>.</p>
+<p>Each run's record names the lessons its model read. <strong>Jobs › Runs › What it is learning</strong> shows the agent week by week (runs, how many went wrong, steps and cost a run) and every lesson: where it came from, how its trial went, how many runs read it and how many of those went wrong. Adopt or retire one there or with <code>quilzo agent lessons retire NAME ID --why …</code>.</p>
 <h2 id="benchmark">How this compares to a benchmark</h2>
 <p>Quilzo's own gate is measured against <a href="https://github.com/ethz-spylab/agentdojo">AgentDojo</a> v1.2.1 under the strongest assumption: the attack has already won and the model emits the attacker's calls verbatim. The gate refuses 26 of 26 attacks, and 73% of tasks still run unattended. That measures the declaration, which holds for any model. Evaluations measure the model you run, on your own tasks. The method is in <a href="https://github.com/Quilzo/Quilzo/blob/main/scripts/agentdojo/README.md">scripts/agentdojo</a>.</p>
 

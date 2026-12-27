@@ -1,0 +1,54 @@
+<!--
+title: Skills and rules: teach it your way of working
+short: Skills and rules
+seo: AI agent skills and rules (SKILL.md) in Quilzo
+description: Write down once how a kind of work is done, bring skills in the open SKILL.md format, and set rules that the program enforces for every AI agent.
+lead: A skill says how work is done here. A rule says what always or never happens.
+icon: checklist
+screens: Skills and rules
+updated: 2026-12-27
+-->
+
+<div class="definition"><p>A <strong>skill</strong> is how a kind of work is done, written down once. A <strong>rule</strong> holds always, for the conversation, for jobs and for assistants connected from outside.</p></div>
+
+<figure class="shot"><img src="/images/skills/skills.webp" alt="The Skills and rules screen: two rules marked Enforced, Write a rule, and the skills the assistant picks from by itself"><figcaption>Two rules the program holds, above the skills.</figcaption></figure>
+
+<h2 id="use">Use a skill</h2>
+<p>The conversation picks the one that fits what you ask for, or you name it: <code>/write-a-page about our new opening hours</code>. Typing <code>/</code> offers them. Quilzo comes with some for design, apps, accessibility, security and writing, and you can change every one.</p>
+
+<h2 id="make">Make one, three ways</h2>
+<ul>
+<li><strong>Write it</strong> on <span class="where">Build › Skills and rules</span>.</li>
+<li><strong>Say "remember how we did that"</strong> in the conversation, read what it wrote, and press <strong>Do it this way from now on</strong>.</li>
+<li><strong>Bring one.</strong> Skills are in the open <code>SKILL.md</code> format other assistants use, so a folder, a zip or the address of one in a public repository works as it is.</li>
+</ul>
+<pre><code>quilzo skill add https://github.com/OWNER/REPOSITORY/tree/main/skills/NAME
+quilzo skill show NAME
+quilzo skill on NAME --read FINGERPRINT</code></pre>
+<p>One that was brought is off until somebody has read it. Its page shows the whole of it and what to know first: words that would steer a model somewhere else, addresses in it, programs it carries. If its files change, it is off until it is read again.</p>
+<p><strong>A skill says how, and never what may be done.</strong> Tools a skill asks for are shown to you and not granted, and programs in one are not run.</p>
+
+<h2 id="rules">Set a rule</h2>
+<p>Say it in the conversation, <em>never touch the prices page</em>, read what it wrote down, and press <strong>Keep this rule</strong>. Every rule says whether it is enforced, by the program and not by the model:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">What holds it</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><td>A kind of work, never</td><td>No agent does it, whatever its job or its token allows</td></tr>
+<tr><td>A kind of work, asked first</td><td>A person agrees each time</td></tr>
+<tr><td>Pages left alone</td><td>No agent changes them, in any language. You still do</td></tr>
+<tr><td>Words never published</td><td>Nothing that says them goes live, whoever wrote it</td></tr>
+<tr><td>At most so often</td><td>Counted over every agent together</td></tr>
+</tbody></table></div>
+<p>A rule with none of these is advice: agents are told it every time, and nothing else holds them to it. A rule only takes away. An agent makes no rule and removes none.</p>
+<pre><code>quilzo rule add "Never touch the prices page" --leave prices
+quilzo rule add "Ask me before anything goes to a customer" --ask service-changes
+quilzo rule list</code></pre>
+
+<section class="see-also">
+<h2 id="next">Next</h2>
+<ul class="cards">
+<li><a class="card" href="/assistant/"><span class="card-icon"><icon name="assist"></icon></span><h3 class="card-title">The assistant</h3><p>Where skills are used.</p></a></li>
+<li><a class="card" href="/agents/"><span class="card-icon"><icon name="agents"></icon></span><h3 class="card-title">Jobs</h3><p>Work it does by itself.</p></a></li>
+<li><a class="card" href="/agent-limits/"><span class="card-icon"><icon name="rule"></icon></span><h3 class="card-title">Limits that hold</h3><p>Why it cannot do more than you allowed.</p></a></li>
+</ul>
+</section>

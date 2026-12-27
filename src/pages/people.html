@@ -5,11 +5,11 @@ seo: Roles and agent permissions with denies, jobs and expiry
 description: Grant roles on any part of the site, give jobs and agent permissions, deny where it must win, explain why anybody can act, and review who has access.
 lead: Who may do what, where, and until when.
 icon: people
-screens: People, Access
+screens: Team, Access
 updated: 2026-11-04
 -->
 
-<figure class="shot"><img src="/images/people/people.webp" alt="The People screen"><figcaption>People and their access.</figcaption></figure><div class="table-wrap"><table>
+<figure class="shot"><img src="/images/people/people.webp" alt="The Team screen: review who has access, and add or change access"><figcaption>Your team, and who has access.</figcaption></figure><div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
 <tbody>
 <tr><td>Grant a role on part of the site</td><td><code>quilzo auth grant dana author --on /help</code></td></tr>
@@ -48,7 +48,6 @@ updated: 2026-11-04
 <tr><td>See what approving a group mapping lets the provisioning token do</td><td><code>quilzo pending show ID</code></td></tr>
 </tbody></table></div>
 <p>A group mapped to administrator lets whoever holds the provisioning token make anybody an administrator, by putting them in the group. So <code>quilzo pending show ID</code> lists, for such a mapping, every provisioning token that works now: who made it, when, and how it was approved. This screen shows the same under <strong>Approving this lets the provisioning token make administrators</strong>.</p>
-<figure class="shot"><img src="/images/people/pending.webp" alt="A request waiting for a second administrator: a group mapped to admin, and the provisioning token it would let make administrators"><figcaption>A group mapped to admin waits, and names the provisioning token it would let make administrators.</figcaption></figure>
 <p>A store with one administrator is not left unable to change anything: their change is made as they ask, and the record says it was approved alone. Not for a day after another administrator is removed, though: until then the one left cannot approve anything alone (their own requests, playbooks, policy changes, installs, the first token), unless a second administrator holds the role again. A store that only ever had one administrator is unaffected.</p>
 <p>The standing is the session's, not only the person's. A session confined to <code>/@security</code>, or capped at reader, cannot change the shield, the organisation's policy or another administrator's standing, such as unlocking one, even when its person administers the whole store.</p>
 <h2 id="access-review">Review who has access</h2>
@@ -68,7 +67,6 @@ updated: 2026-11-04
 <tr><td>Keep one, and say why</td><td><code>quilzo access review decide 4 keep --why "edits the handbook"</code>, or <strong>Why</strong> and <strong>Keep</strong></td></tr>
 <tr><td>Close it, once every item is decided</td><td><code>quilzo access review close</code>, or <strong>Close the review</strong></td></tr>
 </tbody></table></div>
-<figure class="shot"><img src="/images/people/review.webp" alt="Review who has access on the People screen: a dormant token proposed for revoke, privileged grants with a Why field, one item kept, two items of the reviewer's own, and Close the review"><figcaption>A review open on People: a token nobody has used proposed for revoke, privileged grants waiting for a reason, and the reviewer's own access left for another administrator.</figcaption></figure>
 <p>Each item says how and when it was granted, by whom for a grant made by hand, until when, and when it was last active. The rules are the ones that make a review one:</p>
 <ul>
 <li>Anything nobody has used for ninety days is tagged <strong>dormant: proposed revoke</strong> and listed first, then items tagged <strong>privileged</strong>: administration, the security, compliance or log areas, or a permission only an administrator otherwise holds. Keeping privileged access needs a reason.</li>
@@ -94,7 +92,7 @@ updated: 2026-11-04
 <pre><code>quilzo auth grant mo approve --on /@agents/newsletter
 quilzo auth grant kai manage-agents --on /@agents/newsletter
 quilzo auth grant lee use-models</code></pre>
-<p>On the <span class="where">People</span> screen, a permission is one of the choices beside the roles and jobs. A permission is a binding like any other: it can end by itself, it can be denied (<code>quilzo auth deny ed approve --on /@agents/payroll</code>), and <code>quilzo auth explain</code> names it. Identity provider groups named after a permission grant it over the store, as groups named after a role do.</p>
+<p>On the <span class="where">Team</span> screen, a permission is one of the choices beside the roles and jobs. A permission is a binding like any other: it can end by itself, it can be denied (<code>quilzo auth deny ed approve --on /@agents/payroll</code>), and <code>quilzo auth explain</code> names it. Identity provider groups named after a permission grant it over the store, as groups named after a role do.</p>
 
 <h3 id="who-approves">Who approves an agent's actions</h3>
 <p>What an agent waits for is decided by whoever answers for it, not only by administrators:</p>
@@ -115,5 +113,5 @@ quilzo auth grant lee use-models</code></pre>
 <pre><code>quilzo auth roles                              # every role the installed features declare
 quilzo auth grant tess lab-samples/technician --for 90d
 quilzo auth revoke tess lab-samples/technician</code></pre>
-<p>On the <span class="where">People</span> screen, a role in an app is one of the choices, and somebody who holds one sees it as one row with what it grants. A role is the bindings it stands for, each marked with the role, so <code>quilzo auth explain</code> names it, and it is removed whole: revoking one of its bindings by hand changes nothing. An identity provider group can be mapped to one (see <a href="/provisioning/">Provisioning</a>).</p>
-<figure class="shot"><img src="/images/people/access.webp" alt="The Access screen"><figcaption>Every binding.</figcaption></figure>
+<p>On the <span class="where">Team</span> screen, a role in an app is one of the choices, and somebody who holds one sees it as one row with what it grants. A role is the bindings it stands for, each marked with the role, so <code>quilzo auth explain</code> names it, and it is removed whole: revoking one of its bindings by hand changes nothing. An identity provider group can be mapped to one (see <a href="/provisioning/">Provisioning</a>).</p>
+<figure class="shot"><img src="/images/people/access.webp" alt="The Access screen: four people, and yes or no for each thing they may do"><figcaption>Who can do what.</figcaption></figure>

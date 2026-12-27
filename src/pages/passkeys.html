@@ -9,7 +9,7 @@ screens: Passkeys
 updated: 2026-11-04
 -->
 
-<figure class="shot"><img src="/images/passkeys/passkeys.webp" alt="The Passkeys screen"><figcaption>Your passkeys, and adding one.</figcaption></figure><p>Everybody manages their own passkeys under <span class="where">Administration › Passkeys</span>. There is no password: no password storage, no reset flow and nothing to stuff.</p><p>Every passkey asks for the PIN, fingerprint or face that unlocks it, when it is added and at every sign-in, so one passkey is two factors. Touch ID, Windows Hello and a phone's screen lock already do this; a security key that has no PIN needs one set before it works here.</p><div class="table-wrap"><table>
+<figure class="shot"><img src="/images/passkeys/passkeys.webp" alt="The Passkeys screen: the passkeys you added, when, and a button to remove each"><figcaption>Your passkeys.</figcaption></figure><p>Everybody manages their own passkeys under <span class="where">Settings › Passkeys</span>. There is no password: no password storage, no reset flow and nothing to stuff.</p><p>Every passkey asks for the PIN, fingerprint or face that unlocks it, when it is added and at every sign-in, so one passkey is two factors. Touch ID, Windows Hello and a phone's screen lock already do this; a security key that has no PIN needs one set before it works here.</p><div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
 <tbody>
 <tr><td>Issue a token, a week by default</td><td><code>quilzo token issue nightly --principal deploy --role publisher</code></td></tr>
@@ -37,7 +37,7 @@ updated: 2026-11-04
 </ul>
 <p>An installation is given fourteen days from the first time this version starts. Until then a token alone still reaches the admin, every page says when that ends, and the security posture names everybody with access who has no passkey and no single sign-on that can say it used two factors (<code>mfa.no-second-factor</code>). In those days a token's session may add its first passkey.</p>
 <h2 id="enrolment">A link that adds somebody's passkey</h2>
-<p>Somebody without a passkey is given a link that adds one: <code>quilzo auth enrol dana</code> on the command line, or <strong>Give a passkey enrolment link</strong> beside them under <span class="where">Administration › People</span>.</p>
+<p>Somebody without a passkey is given a link that adds one: <code>quilzo auth enrol dana</code> on the command line, or <strong>Give a passkey enrolment link</strong> beside them under <span class="where">People › Team</span>.</p>
 <pre><code>quilzo auth enrol dana</code></pre>
 <pre class="out"><code>http://localhost:8080/enrol/qzenrol_…
   opened once, by dana, before 09:00 UTC on 22 October: it adds their passkey and does nothing else.</code></pre>
@@ -47,7 +47,7 @@ updated: 2026-11-04
 <li>Only its hash is kept. Giving it, using it and ending it are recorded, with who gave it.</li>
 <li>Guessing at links is throttled, and none works while the admin is locked down.</li>
 <li><code>quilzo auth enrol dana --revoke</code> ends a link nobody has used.</li>
-<li>A link for somebody who administers anything waits for a second administrator, because whoever opens it signs in as them from then on. Once approved, it is received once, within a day, by whoever asked for it: <strong>Receive the link</strong> under <span class="where">Administration › People</span>, or <code>quilzo pending redeem ID</code>.</li>
+<li>A link for somebody who administers anything waits for a second administrator, because whoever opens it signs in as them from then on. Once approved, it is received once, within a day, by whoever asked for it: <strong>Receive the link</strong> under <span class="where">People › Team</span>, or <code>quilzo pending redeem ID</code>.</li>
 <li><code>quilzo init --admin NAME</code> in an empty directory that already exists, such as a volume mounted for the store, makes a new store with two factors from its first day, rather than the fourteen days an upgraded installation is given.</li>
 </ul>
 <p>A passkey belongs to the address it was made on, and a browser refuses an IP address as one, so open the admin as <code>http://localhost:8080</code> rather than <code>127.0.0.1</code>, or set <code>admin.base_url</code> and links carry it.</p>

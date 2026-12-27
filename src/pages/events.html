@@ -9,11 +9,10 @@ updated: 2026-10-29
 -->
 
 <div class="definition"><p><strong>Events</strong> are records the site knows are events: each has a date, perhaps a time, and a place or a link to join. The listing that <code>site.events</code> names says which records they are. From it come an <strong>events</strong> section on any page, a page for each event, a calendar at <code>/events.ics</code>, and Event data for search engines.</p></div>
-<figure class="shot"><img src="/images/events/list.webp" alt="An events section headed What's on: five events in date order, each with its day and month in a box, its name as a link, the date and time in words with the venue and price, a summary, Tickets and Add to calendar links, one marked Postponed, and under them a link reading Subscribe to these in your calendar"><figcaption>What is on, at a bakery.</figcaption></figure>
 <h2 id="set-up">Set it up</h2>
 <p>On the <strong>Make</strong> screen, under <strong>Ready to add</strong>, choose <strong>Events</strong> and <strong>Check it</strong>. Checking installs nothing: it shows what would be added, and you install it from there. Or run:</p>
 <pre><code>quilzo events setup</code></pre>
-<figure class="shot"><img src="/images/events/ready.webp" alt="Ready to add on the Make screen: Events, with what it adds, a Check it button, and a note that checking installs nothing"><figcaption>Events, ready to add.</figcaption></figure>
+<figure class="shot"><img src="/images/events/ready.webp" alt="The Make screen, under Ready to add: events, with a Check it button"><figcaption>Events, ready to add.</figcaption></figure>
 <p>Both install one feature, as one decision on the record:</p>
 <ul>
 <li>an <strong>event</strong> type and an <strong>events</strong> collection for it;</li>
@@ -25,7 +24,6 @@ updated: 2026-10-29
 <p>Then set the site's clock, on the <strong>Settings</strong> screen or with <code>quilzo config set site.timezone Europe/London</code>. Times are written as the people going say them, so 19:30 means half past seven where the site is. Until the zone is set, the clock is UTC, and a calendar entry would be an hour out for half the year in a place with summer time.</p>
 <h2 id="add">Add an event</h2>
 <p>On the <strong>Data</strong> screen, open the <strong>events</strong> collection. The form is the type's: a date picker for the date, a time picker for the times, and a list to choose a status from. <strong>Write it as JSON instead</strong> is there for anything the form does not show.</p>
-<figure class="shot narrow"><img src="/images/events/form.webp" alt="The form for a new event: Title Pastry masterclass, Page link pastry-masterclass, a Date picker set to 28 November 2026, Starts at 10:00, an empty Last day, and Finishes at 13:00, each with a line of help"><figcaption>A new event on the Data screen.</figcaption></figure>
 <p>From the command line:</p>
 <pre><code>quilzo records add events title="Rye night" slug=rye-night date=2026-11-14 time=19:30 until=21:00 venue="Crumb, the bakery" price=£5</code></pre>
 <p>Events are content like any other: they reach visitors when you publish.</p>
@@ -44,7 +42,6 @@ updated: 2026-10-29
 </tbody></table></div>
 <h2 id="show">What visitors see</h2>
 <p>An <strong>events</strong> section can go on any page, in the page's editor or with <code>quilzo section add PAGE events</code>. It lists what is still to come in date order: the date and time in words, the place and the price, a status when there is one, links to tickets and to add the event to a calendar, and a link to subscribe to them all. Give it a title, a line under it, how many to show and what to say when nothing is planned.</p>
-<figure class="shot narrow"><img src="/images/events/event.webp" alt="An event's own page on a phone: Rye night, Saturday 14 November 2026, 19:30–21:00, Where Crumb, the bakery, 1 High Street, Leeds, Price £5, a Tickets button, an Add to your calendar button, and a paragraph about the evening"><figcaption>An event's own page.</figcaption></figure>
 <p>Each event has a page of its own, with its picture, where it is, the price, tickets, and a button to add it to a calendar. A cancelled or postponed event says so at the top of its page and beside it in the list.</p>
 <h3 id="over">When it is over</h3>
 <p>An event leaves the list when it is over, by the site's clock, with nothing to publish: at its finish time when it has one, and otherwise at the end of its last day. Its page then answers not found, and it leaves the calendar. A page showing events is never answered "not modified" with one that has ended.</p>

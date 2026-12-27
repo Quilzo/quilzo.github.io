@@ -197,6 +197,9 @@ func build(dir string) (map[string][]byte, error) {
 		}
 		out[name] = tidy(b.Bytes())
 	}
+	if err := movedPages(dir, bySlug, out); err != nil {
+		return nil, err
+	}
 	out["search.json"] = searchIndex(pages)
 	out["sitemap.xml"] = sitemap(pages)
 	out["robots.txt"] = []byte("User-agent: *\nAllow: /\n\nSitemap: " + Site + "/sitemap.xml\n")
@@ -549,6 +552,32 @@ func readLegacy(dir string, bySlug map[string]*Page) (string, error) {
 	return string(b), nil
 }
 
+// movedPages writes a page at every address in src/moved.txt that sends the
+// reader on, since a Help link or a bookmark from an older Quilzo still names it.
+func movedPages(dir string, bySlug map[string]*Page, out map[string][]byte) error {
+	raw, err := os.ReadFile(filepath.Join(dir, "src", "moved.txt"))
+	if err != nil {
+		return err
+	}
+	for _, line := range strings.Split(string(raw), "\n") {
+		f := strings.Fields(line)
+		if len(f) == 0 || strings.HasPrefix(line, "#") {
+			continue
+		}
+		if len(f) != 2 || bySlug[f[0]] != nil || bySlug[f[1]] == nil {
+			return fmt.Errorf("src/moved.txt: %q is not a page that is gone and one that is here", line)
+		}
+		p := bySlug[f[1]]
+		out[f[0]+"/index.html"] = []byte(`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>` + html.EscapeString(p.Short) + ` | Quilzo manual</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="` + Site + p.URL + `">
+<meta http-equiv="refresh" content="0; url=` + p.URL + `"></head>
+<body><p>This page has moved: <a href="` + p.URL + `">` + html.EscapeString(p.Short) + `</a>.</p></body></html>
+`)
+	}
+	return nil
+}
+
 // searchIndex is one entry for each section of each page.
 func searchIndex(pages []*Page) []byte {
 	type entry struct {
@@ -622,10 +651,10 @@ func jsonLD(p, home *Page, g *Group) template.JS {
 				"@type": "SoftwareApplication", "@id": Site + "/#software", "name": "Quilzo",
 				"description":            p.Desc,
 				"applicationCategory":    "BusinessApplication",
-				"applicationSubCategory": "AI agent platform: control plane, agent studio, CMS and chatbots",
+				"applicationSubCategory": "Web app builder and content management system",
 				"operatingSystem":        "Linux, macOS, Windows",
 				"url":                    Site + "/",
-				"downloadUrl":            "https://github.com/Quilzo/Quilzo",
+				"downloadUrl":            "https://quilzo.io/download/",
 				"license":                "https://github.com/Quilzo/Quilzo/blob/main/LICENSE",
 				"isAccessibleForFree":    true,
 				"offers":                 map[string]string{"@type": "Offer", "price": "0", "priceCurrency": "USD"},

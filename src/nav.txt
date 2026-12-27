@@ -5,42 +5,21 @@
 ## Get started
 start
 demo
-today
+compare
+online
 install
 concepts
 
-## AI agents
-agents
-agent-limits
-payments
-agent-identity
-evals
-programs
-browser
-workspace
-memory
-
-## Models and chatbots
-models
-chatbots
-chatbot-safety
+## Your site and your app
 assistant
-
-## Connect
-agent-interface
-integrations
-frameworks
-a2a
-fleet
-api
-
-## Content
 site
-bring
 make
-research
-evolve
+bring
 pages
+design
+skills
+app-data
+phone
 types
 structure
 forms
@@ -49,39 +28,59 @@ events
 bookings
 newsletter
 media
-design
 languages
 members
+chatbots
+chatbot-safety
+scripts
+selling
 
-## Release
+## Jobs and agents
+agents
+agent-limits
+evals
+memory
+agent-identity
+payments
+programs
+browser
+workspace
+meetings
+research
+evolve
+
+## Models and connections
+models
+integrations
+agent-interface
+frameworks
+a2a
+api
+
+## Publish and grow
+today
 publishing
 growth
-selling
 shopping-agents
 visiting-agents
 transfer
 
-## Protection
+## Security and evidence
+security
 shield
 signins
-
-## Compliance and audit
-security
+logging
+provenance
 ai-evidence
 compliance
-provenance
-logging
 privacy
 
-## Administration
+## People and settings
 people
+passkeys
 sso
 provisioning
-passkeys
 credentials
 settings
 isolated
-
-## More
-collaboration
 licence

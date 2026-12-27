@@ -1,0 +1,37 @@
+<!--
+title: Meetings: minutes people agreed to, with their sources
+short: Meetings
+seo: AI meeting minutes with consent, for any meeting tool
+description: Bring the transcript of a Teams, Zoom or Meet meeting. Nobody is read until they agree, and every line of the minutes names the words it came from.
+lead: Bring a transcript. Nobody is read until they agree, and every line names the words it came from.
+icon: forum
+screens: Meetings
+updated: 2026-12-27
+-->
+
+<div class="definition"><p>A meeting held in Teams, Zoom, Meet or anywhere else comes in as the <strong>transcript</strong> its own tool exported. A note-taker proposes the minutes, and a person accepts them.</p></div>
+
+<figure class="shot"><img src="/images/meetings/meetings.webp" alt="The Meetings screen: Bring in a transcript, and which files Teams, Zoom and Meet export"><figcaption>Bringing in a transcript.</figcaption></figure>
+
+<h2 id="steps">From a transcript to minutes</h2>
+<pre><code>quilzo meeting import standup.vtt --title "Standup" --setting workplace
+quilzo meeting consent ID "Ada Byron" --yes --where texas
+quilzo agent new notes --kind scribe
+quilzo meeting draft ID --agent notes      # proposes the minutes
+quilzo meeting accept ID                   # a person accepts them, or strikes a line
+quilzo meeting confirm ID 1                # what somebody agreed to is theirs to confirm</code></pre>
+
+<h2 id="consent">Nobody's words are read until they agree</h2>
+<p>Each person is told the same sentence of what the note-taker will do. The strictest place anybody was in governs the whole meeting, and a place the table does not name counts as needing everybody. The table is a starting point and not legal advice.</p>
+
+<h2 id="sources">Every line shows its working</h2>
+<p>A line is a point, a decision, an action or a question, and is refused unless it names the words it came from. What somebody agreed to do is theirs to confirm, and theirs to hand to an agent.</p>
+<p>A meeting is deleted 90 days after it came in, transcript and minutes, unless <code>meeting.keep</code> says otherwise.</p>
+
+<section class="see-also">
+<h2 id="next">Next</h2>
+<ul class="cards">
+<li><a class="card" href="/agents/"><span class="card-icon"><icon name="agents"></icon></span><h3 class="card-title">Jobs</h3><p>Work it does by itself.</p></a></li>
+<li><a class="card" href="/privacy/"><span class="card-icon"><icon name="privacy_tip"></icon></span><h3 class="card-title">Privacy</h3><p>What is kept, and for how long.</p></a></li>
+</ul>
+</section>

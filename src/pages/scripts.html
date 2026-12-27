@@ -1,0 +1,45 @@
+<!--
+title: Scripts: code of your own on a page, held to what it declared
+short: Scripts
+seo: Add custom JavaScript to your site safely
+description: Add a calculator, a map or a supplier widget. Each script says what it is for and where it may connect, a person approves it, and the browser holds it to that.
+lead: A calculator, a map, a widget: each says what it does, a person approves it, and the browser holds it to that.
+icon: code
+screens: Scripts
+updated: 2026-12-27
+-->
+
+<div class="definition"><p>A page needs no script here. When you do need one, such as a repayment calculator or a booking widget from a supplier, it is <strong>declared</strong>, <strong>approved by a person</strong>, and held by the browser to what it declared.</p></div>
+
+<figure class="shot"><img src="/images/scripts/scripts.webp" alt="The Scripts screen: what a script is, that scripts are off, and where they will be listed for approval"><figcaption>Scripts are off until an administrator turns them on.</figcaption></figure>
+
+<h2 id="turn-on">Turn it on</h2>
+<p>It takes a reason and a second administrator, as any setting that weakens the site does:</p>
+<pre><code>quilzo config set site.scripts true --accept-risk "the repayment calculator"</code></pre>
+
+<h2 id="declare">Declare one</h2>
+<p>A script is an entry in the draft, reviewed, published and rolled back with the pages:</p>
+<pre><code>{"title": "Repayments",
+ "script": {"purpose": "works out monthly repayments from a rate and a term",
+            "runs": "boxed", "inputs": ["rate"],
+            "connects": ["https://rates.example.com"],
+            "code": "…", "style": "…"}}</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Field</th><th scope="col">What it says</th></tr></thead>
+<tbody>
+<tr><td><code>purpose</code></td><td>What it is for, in words a reviewer reads</td></tr>
+<tr><td><code>runs</code></td><td><code>boxed</code>, in a frame that can read nothing of the page, or <code>page</code></td></tr>
+<tr><td><code>connects</code></td><td>The addresses it may fetch from. None means none</td></tr>
+<tr><td><code>from</code></td><td>For a vendor's script: the address its code is a copy of</td></tr>
+</tbody></table></div>
+<p>A person approves exactly what runs, by its fingerprint. A change to one character runs nowhere until it is approved again. A vendor's script is kept as a copy, checked against the vendor's each day.</p>
+<p>A model may draft one, and says so. The <a href="https://github.com/Quilzo/Quilzo/blob/main/docs/cms.md#scripts-your-people-write">reference</a> has every field and command.</p>
+
+<section class="see-also">
+<h2 id="next">Next</h2>
+<ul class="cards">
+<li><a class="card" href="/design/"><span class="card-icon"><icon name="design"></icon></span><h3 class="card-title">Design</h3><p>A template language that cannot run code.</p></a></li>
+<li><a class="card" href="/publishing/"><span class="card-icon"><icon name="publishing"></icon></span><h3 class="card-title">Publishing</h3><p>How a script goes live with the pages.</p></a></li>
+<li><a class="card" href="/security/"><span class="card-icon"><icon name="security"></icon></span><h3 class="card-title">Security posture</h3><p>What is checked, and what to do about it.</p></a></li>
+</ul>
+</section>

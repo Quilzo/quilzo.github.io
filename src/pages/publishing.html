@@ -9,8 +9,9 @@ screens: Review, Publishing, History, Notes
 updated: 2026-11-04
 -->
 
+<h2 id="steps">From a draft to live</h2>
 <ol class="steps">
-<li><h3>Review what changed</h3><figure class="shot"><img src="/images/publishing/review.webp" alt="The Review screen for a draft a model wrote: Approval says 0 of 2 approvals, on the content proposed by site-crew (ai), with the warning A model wrote this change and an Approve button; below it the one page added, No blocking failures, and Publish to live"><figcaption>A draft a model wrote, held for a person, above what changed and what the checks say.</figcaption></figure><div class="table-wrap"><table>
+<li><h3>Review what changed</h3><figure class="shot"><img src="/images/publishing/review.webp" alt="The Review screen: a change a model wrote, with 0 of 1 approval, and the page it adds"><figcaption>A change a model wrote waits for a person.</figcaption></figure><div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
 <tbody>
 <tr><td>Who has agreed</td><td><code>quilzo review status</code></td></tr>
@@ -24,8 +25,8 @@ updated: 2026-11-04
 quilzo provenance check
 quilzo brand check
 quilzo scan</code></pre></li>
-<li><h3>Publish</h3><pre><code>quilzo publish</code></pre><figure class="shot"><img src="/images/publishing/publishing.webp" alt="The Publishing screen: each environment, what it serves and what waits"><figcaption>Environments and what is waiting.</figcaption></figure></li>
-<li><h3>Roll back if you need to</h3><p>Going back returns to a version that was live before, from <span class="where">Release › History</span>, where each version's Status says <em>live</em>, <em>was live</em> (with <strong>Make live</strong> beside it) or <em>never published</em>, or from the command line. A version that was saved and never published is not offered: it goes live through Review, where it is checked.</p><pre><code>quilzo rollback --steps 1</code></pre><figure class="shot"><img src="/images/publishing/history.webp" alt="The History screen, each version with its Status: live, was live with Make live beside it, or never published"><figcaption>Every version, still stored.</figcaption></figure></li>
+<li><h3>Publish</h3><pre><code>quilzo publish</code></pre><figure class="shot"><img src="/images/publishing/publishing.webp" alt="The Publishing screen: the draft, and production with one change waiting"><figcaption>Environments and what is waiting.</figcaption></figure></li>
+<li><h3>Roll back if you need to</h3><p>Going back returns to a version that was live before, from <span class="where">Build › History</span>, where each version's Status says <em>live</em>, <em>was live</em> (with <strong>Make live</strong> beside it) or <em>never published</em>, or from the command line. A version that was saved and never published is not offered: it goes live through Review, where it is checked.</p><pre><code>quilzo rollback --steps 1</code></pre><figure class="shot"><img src="/images/publishing/history.webp" alt="The History screen: six versions, the live one marked, and Make live beside an older one"><figcaption>Every version, still stored.</figcaption></figure></li>
 </ol>
 <h2 id="environments">Environments and scheduling</h2><div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
@@ -37,6 +38,6 @@ quilzo scan</code></pre></li>
 <tr><td>Call it off</td><td><code>quilzo schedule cancel ID</code></td></tr>
 <tr><td>See what is scheduled and what fired</td><td><code>quilzo schedule list</code></td></tr>
 </tbody></table></div>
-<p>Promoting into production is a publish. Every check <code>quilzo publish</code> makes runs on the commit being promoted, and the promotion is recorded and announced as a publish is. It takes publish's options: <code>--force-inaccessible</code> or <code>--force-unmarked</code> with <code>--reason</code>, and <code>--no-a11y-check</code>. <code>--skip</code> goes past the environments in between, and the record says so. A promotion from <span class="where">Release › Publishing</span> that a check stops opens the Review screen, whose button then reads <strong>Promote staging to production</strong>, so a reason given there promotes rather than publishing the draft.</p>
+<p>Promoting into production is a publish. Every check <code>quilzo publish</code> makes runs on the commit being promoted, and the promotion is recorded and announced as a publish is. It takes publish's options: <code>--force-inaccessible</code> or <code>--force-unmarked</code> with <code>--reason</code>, and <code>--no-a11y-check</code>. <code>--skip</code> goes past the environments in between, and the record says so. A promotion from <span class="where">Build › Publishing</span> that a check stops opens the Review screen, whose button then reads <strong>Promote staging to production</strong>, so a reason given there promotes rather than publishing the draft.</p>
 <p><code>quilzo serve</code> publishes each scheduled entry within a second of its time, and at once if it fell due while the server was down, saying how late. With <code>schedule.in_server</code> off, a timer of your own runs <code>quilzo schedule run</code> instead; the two never publish one entry twice. An entry whose draft has moved since it was scheduled is not published.</p>
-<p>A scheduled publish goes out on the authority of whoever scheduled it, checked when it fires, with the publisher role and no more, and every check of a publish runs then. The record names who fired it. Under <span class="where">Release › Publishing</span>, <strong>Scheduled</strong> lists what fired in the last thirty days, and why anything was refused.</p>
+<p>A scheduled publish goes out on the authority of whoever scheduled it, checked when it fires, with the publisher role and no more, and every check of a publish runs then. The record names who fired it. Under <span class="where">Build › Publishing</span>, <strong>Scheduled</strong> lists what fired in the last thirty days, and why anything was refused.</p>

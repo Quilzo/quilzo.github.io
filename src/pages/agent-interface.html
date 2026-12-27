@@ -47,7 +47,7 @@ quilzo config set admin.base_url https://quilzo.example.com</code></pre>
 </li>
 <li>
 <h3>Decide which apps may ask</h3>
-<p>An app identifies itself by a document it publishes at an address of its own. Only apps published from hosts you allow can ask anybody here to connect, under <strong>Which apps may connect</strong> on <span class="where">Administration › Connected apps</span>:</p>
+<p>An app identifies itself by a document it publishes at an address of its own. Only apps published from hosts you allow can ask anybody here to connect, under <strong>Which apps may connect</strong> on <span class="where">Settings › Connected apps</span>:</p>
 <pre><code>quilzo apps allow claude.ai</code></pre>
 <p>An app that cannot publish its own metadata, such as one you wrote, is registered instead, and gets a public client ID (no secret, PKCE required):</p>
 <pre><code>quilzo apps register "Desk Assistant" --redirect http://127.0.0.1:18899/callback</code></pre>
@@ -58,7 +58,6 @@ quilzo config set admin.base_url https://quilzo.example.com</code></pre>
 <li>
 <h3>A person agrees, for themselves</h3>
 <p>Give the app the address of <code>/mcp</code>. It sends the person to Quilzo, who sees who the app says it is, where it will send them back, what it will reach, and what it may do, and chooses which of those to allow.</p>
-<figure class="shot"><img src="/images/agent-interface/consent.webp" alt="Connect Desk Assistant? The consent screen: the app wants to use the agent interface as dana, may read pages and change drafts, with Allow and Decline"><figcaption>The consent screen. A warning appears when the app returns to a program on this computer.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Scope</th><th scope="col">The app may</th></tr></thead>
 <tbody>
@@ -71,8 +70,8 @@ quilzo config set admin.base_url https://quilzo.example.com</code></pre>
 </li>
 <li>
 <h3>Watch, prove and disconnect</h3>
-<p><span class="where">Administration › Connected apps</span> lists every connection: the app, who it acts for, what it may do, when it was last used, and when the person will be asked again.</p>
-<figure class="shot"><img src="/images/agent-interface/apps.webp" alt="Connected apps: Desk Assistant for dana with mcp:read and mcp:write, with Receipt and Disconnect"><figcaption>One connection, with its receipt and a way to end it.</figcaption></figure>
+<p><span class="where">Settings › Connected apps</span> lists every connection: the app, who it acts for, what it may do, when it was last used, and when the person will be asked again.</p>
+<figure class="shot"><img src="/images/agent-interface/apps.webp" alt="The Connected apps screen: the address of the agent interface, and a form that allows apps published from one host"><figcaption>The address to give an app, and which apps may ask to connect.</figcaption></figure>
 <pre><code>quilzo apps list
 quilzo apps receipt gr_783e6202940b7042 -o app-receipt.json
 quilzo apps disconnect gr_783e6202940b7042</code></pre>

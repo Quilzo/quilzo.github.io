@@ -11,7 +11,6 @@ updated: 2026-11-04
 
 <div class="definition"><p>A <strong>research project</strong> is a question, a plan registered before the data is analysed, computations run in a box with no network, and a report. Every number the report states is a <strong>claim</strong> pinned to the computation that produced it, by the digests of its code, its inputs and its environment. Every citation is a work an open index returned, and the sentence citing it must be supported by what the work says. People and AI agents work on a project the same way, and only people register or amend its plan.</p></div>
 
-<figure class="shot"><img src="/images/research/report.webp" alt="A research project's page: two problems flagged in the report, the rendered report with each number linked to its computation and a numbered citation, and the reference list"><figcaption>Every number links to its computation; the two numbers nobody can trace are marked where they sit. The data here is an invented example; the cited trial is real.</figcaption></figure>
 
 <h2 id="start">Start a project</h2>
 <ol class="steps">
@@ -41,7 +40,6 @@ quilzo research register fever-children</code></pre>
 <h3 id="rerun">Run it again</h3>
 <pre><code>quilzo research rerun fever-children r-20261014-c40b032d</code></pre>
 <p>A re-run uses the code the computation kept and refuses inputs that changed since. It reports whether every number and every file came out the same. A claim resting on a computation that did not reproduce is a problem in the report.</p>
-<figure class="shot"><img src="/images/research/plan-and-computations.webp" alt="The registered plan with its SHA-256 and signature, the claims table, and the computations: a re-run marked reproduced, with its code, inputs, environment and values"><figcaption>The plan as registered, the claims, and a re-run that reproduced.</figcaption></figure>
 
 <h2 id="claims">Pin numbers as claims</h2>
 <pre><code>quilzo research claim fever-children --run r-20261014-c40b032d

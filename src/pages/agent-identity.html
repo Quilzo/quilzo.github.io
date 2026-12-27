@@ -5,7 +5,7 @@ seo: AI agent identity, accountability and signed audit receipts
 description: Give every AI agent its own identity and a person who answers for it, stop it when they leave, and prove what any run did with a signed, checkable receipt.
 lead: Every agent is a principal of its own, a person answers for it, and every run can be proved to somebody who does not trust you.
 icon: badge
-screens: Agents
+screens: Jobs
 updated: 2026-10-13
 -->
 
@@ -21,8 +21,8 @@ updated: 2026-10-13
 </li>
 <li>
 <h3>See who answers for what</h3>
-<p>The <strong>Answered for by</strong> column on <span class="where">Administration › Agents</span> shows each sponsor and when the identity ends. An agent nobody answers for is marked <em>nobody</em>, with the command that fixes it.</p>
-<figure class="shot"><img src="/images/agent-identity/sponsors.webp" alt="The agents table: returns-editor is answered for by dana until 6 January 2027; help-desk is answered for by nobody"><figcaption>One agent with a sponsor, and one without.</figcaption></figure>
+<p>The <strong>Answered for by</strong> column on <span class="where">Build › Jobs</span> shows each sponsor and when the identity ends. An agent nobody answers for is marked <em>nobody</em>, with the command that fixes it.</p>
+<figure class="shot"><img src="/images/agent-identity/sponsors.webp" alt="The Jobs screen: two jobs, each with what it does, when it runs, what it reads and changes, and who answers for it until a date"><figcaption>Each job says who answers for it, and until when.</figcaption></figure>
 </li>
 <li>
 <h3>Renew it before it ends</h3>
@@ -35,7 +35,7 @@ updated: 2026-10-13
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">What happened</th><th scope="col">What the agent does</th></tr></thead>
 <tbody>
-<tr><td>Its sponsor's access ended, or the identity provider suspended or removed them</td><td>Does not run, and the Agents screen says the sponsor can no longer act here.</td></tr>
+<tr><td>Its sponsor's access ended, or the identity provider suspended or removed them</td><td>Does not run, and the Jobs screen says the sponsor can no longer act here.</td></tr>
 <tr><td>Its identity reached its end date</td><td>Does not run until somebody renews it.</td></tr>
 <tr><td>It was never given a sponsor</td><td>Runs, and the security posture reports it (<code>agent.no-sponsor</code>) until somebody answers for it.</td></tr>
 <tr><td>The shield paused it</td><td>Does not run until the pause ends or is lifted.</td></tr>
@@ -91,6 +91,5 @@ quilzo agent credential revoke urn:uuid:…</code></pre>
 <h2 id="next">Next</h2>
 <ul class="cards">
 <li><a class="card" href="/logging/"><span class="card-icon"><icon name="logs"></icon></span><h3 class="card-title">The audit log</h3><p>Hash-chained, signed, and provable entry by entry.</p></a></li>
-<li><a class="card" href="/fleet/"><span class="card-icon"><icon name="fleet"></icon></span><h3 class="card-title">The fleet</h3><p>Every agent, who answers for it, and who called what.</p></a></li>
 </ul>
 </section>

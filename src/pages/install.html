@@ -8,7 +8,7 @@ icon: download
 updated: 2026-12-03
 -->
 
-<div class="definition"><p>Quilzo is <strong>one static binary</strong> with no dependencies to install. It runs as two processes from the same store: <code>quilzo serve</code>, the admin, which belongs on loopback; and <code>quilzo site</code>, the public site, which has no editing surface at all.</p></div>
+<div class="definition"><p>Quilzo is <strong>one static binary</strong> with no dependencies to install. <code>quilzo start</code> runs both parts for you on one computer. On a server they are kept apart: it runs as two processes from the same store: <code>quilzo serve</code>, the admin, which belongs on loopback; and <code>quilzo site</code>, the public site, which has no editing surface at all.</p></div>
 <h2 id="get-it">Get the program</h2>
 <p>Download a release, run the release's container image, or build either from the source.</p>
 <ol class="steps">
@@ -19,13 +19,12 @@ sha256sum -c --ignore-missing SHA256SUMS
 gh attestation verify quilzo-linux-amd64 --repo Quilzo/Quilzo
 sudo install -m 0755 quilzo-linux-amd64 /usr/local/bin/quilzo</code></pre></li>
 <li><h3>Or run the release's container image</h3><p><code>ghcr.io/quilzo/quilzo</code>, tagged with each release's version, carries the same attestation. Once checked, run it by its digest rather than by a tag, since a tag is whatever was pushed under it last.</p>
-<pre><code>gh attestation verify oci://ghcr.io/quilzo/quilzo:0.1.1 --repo Quilzo/Quilzo
-docker run --rm -v quilzo:/srv ghcr.io/quilzo/quilzo:0.1.1 init
-docker run -p 8081:8081 -v quilzo:/srv ghcr.io/quilzo/quilzo:0.1.1 site --addr 0.0.0.0:8081</code></pre></li>
+<pre><code>gh attestation verify oci://ghcr.io/quilzo/quilzo:latest --repo Quilzo/Quilzo
+docker run -p 127.0.0.1:8080:8080 -p 127.0.0.1:8081:8081 -v quilzo:/srv ghcr.io/quilzo/quilzo</code></pre><p>Then open the link it prints. Everything is kept in the volume called <code>quilzo</code>.</p></li>
 <li><h3>Or build it</h3><p>Go 1.27 and nothing else: <code>go.mod</code> requires no module.</p>
 <pre><code>git clone https://github.com/Quilzo/Quilzo &amp;&amp; cd Quilzo
 go build -o quilzo ./cmd/quilzo
-sudo install -m 0755 quilzo /usr/local/bin/quilzo</code></pre><p><code>go install github.com/quilzo/quilzo/cmd/quilzo@v0.1.1</code> makes a binary that says <code>v0.1.1</code> to <code>quilzo version</code>.</p></li>
+sudo install -m 0755 quilzo /usr/local/bin/quilzo</code></pre><p>Or <code>go install github.com/quilzo/quilzo/cmd/quilzo@latest</code>.</p></li>
 <li><h3>Or build the container</h3><p>Built on <code>gcr.io/distroless/static-debian12:nonroot</code>: the binary, CA certificates and a passwd entry. No shell and no package manager. It runs as nonroot (uid 65532).</p>
 <pre><code>docker build -t quilzo .
 docker run --rm -v quilzo:/srv quilzo init
@@ -42,7 +41,7 @@ docker run -p 8081:8081 -v quilzo:/srv quilzo site --addr 0.0.0.0:8081</code></p
 <li><h3>Encrypt what is stored</h3><pre><code>quilzo vault enable     # prints the key once
 quilzo vault rotate     # a new key from now on
 quilzo vault rewrap     # move existing objects onto it</code></pre><p>The key comes from <code>QUILZO_KEY</code>, <code>QUILZO_KEY_FILE</code> or <code>QUILZO_KEY_COMMAND</code>.</p></li>
-<li><h3>Read the posture scan</h3><p><span class="where">Assurance › Security</span> or <code>quilzo posture scan</code> reads this deployment and lists what is thin, with the reason and the fix (see <a href="/security/">Security posture</a>).</p></li>
+<li><h3>Read the posture scan</h3><p><span class="where">Activity › Security</span> or <code>quilzo posture scan</code> reads this deployment and lists what is thin, with the reason and the fix (see <a href="/security/">Security posture</a>).</p></li>
 </ol>
 <h2 id="compose">With Docker Compose</h2>
 <p><code>deploy/compose.yaml</code> in the repository is a reference stack over one store:</p>
@@ -65,7 +64,7 @@ docker compose run --rm admin demo --examples /srv/templates/examples
 docker compose run --rm admin init --admin you
 docker compose run --rm admin token issue first --principal you   # shown once: keep it
 docker compose up -d</code></pre>
-<p><code>docker build</code> makes the image every Quilzo container runs, from your checkout, under the name <code>.env</code> gives it (<code>quilzo:local</code>). <code>compose.yaml</code> names no default: it will not start until <code>.env</code> names one. To run a release instead of building, set <code>QUILZO_IMAGE=ghcr.io/quilzo/quilzo</code> and <code>QUILZO_VERSION=0.1.1</code> after checking its attestation, and skip the build. <code>demo</code> gives the site a design and pages to serve from the start; for a site of your own, run <code>docker compose run --rm admin template use sections</code> in its place. <code>init --admin you</code> prints the link that adds your passkey, naming the published address:</p>
+<p><code>docker build</code> makes the image every Quilzo container runs, from your checkout, under the name <code>.env</code> gives it (<code>quilzo:local</code>). <code>compose.yaml</code> names no default: it will not start until <code>.env</code> names one. To run a release instead of building, set <code>QUILZO_IMAGE=ghcr.io/quilzo/quilzo</code> and <code>QUILZO_VERSION</code> to the number of the latest release after checking its attestation, and skip the build. <code>demo</code> gives the site a design and pages to serve from the start; for a site of your own, run <code>docker compose run --rm admin template use sections</code> in its place. <code>init --admin you</code> prints the link that adds your passkey, naming the published address:</p>
 <pre class="out"><code>The first administrator is you. Start the admin (quilzo serve) and open this, once, to add their passkey:
 https://localhost:8443/enrol/&lt;redacted&gt;</code></pre>
 <p>The first token is issued before the admin starts, because a store issues a token without being shown one only while it holds none, and signing in to the admin makes one. Then:</p>

@@ -9,7 +9,7 @@ screens: Transfer, Permanent web
 updated: 2026-11-04
 -->
 
-<figure class="shot"><img src="/images/transfer/transfer.webp" alt="The Transfer screen"><figcaption>Export and import.</figcaption></figure><div class="table-wrap"><table>
+<figure class="shot"><img src="/images/transfer/transfer.webp" alt="The Transfer screen: export the site, keep an encrypted copy of everything, or bring a site in"><figcaption>Export, copy and import.</figcaption></figure><div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
 <tbody>
 <tr><td>Markdown for Hugo, Astro, Eleventy, Jekyll</td><td><code>quilzo export markdown --to DIR</code></td></tr>
@@ -23,6 +23,6 @@ updated: 2026-11-04
 <tr><td>What the permanent web will call this site</td><td><code>quilzo ipfs id</code></td></tr>
 <tr><td>Render for IPFS</td><td><code>quilzo ipfs write -o site</code></td></tr>
 <tr><td>Federate on the fediverse</td><td><code>quilzo fediverse init</code></td></tr>
-</tbody></table></div><figure class="shot"><img src="/images/transfer/permanent-web.webp" alt="The Permanent web screen"><figcaption>The site's IPFS identifier.</figcaption></figure>
+</tbody></table></div><figure class="shot"><img src="/images/transfer/permanent-web.webp" alt="The Permanent web screen: the site's IPFS identifier, and how to put it there"><figcaption>The site's IPFS identifier.</figcaption></figure>
 <p>The <strong>Permanent web</strong> screen gives the same content identifier as <code>quilzo ipfs id</code>, because both copy the site the public server serves: its pages, sitemap, feeds and the structured data on each page. So neither bundles a page for members only, or one whose time to be public has not come. An agent card that does not validate is left out of a static copy, rather than failing it.</p>
 <p>An export names the site by its address without the scheme's own port, so <code>https://example.org:443</code> is written as <code>https://example.org</code>.</p>

@@ -9,7 +9,7 @@ screens: Single sign-on
 updated: 2026-11-04
 -->
 
-<figure class="shot"><img src="/images/sso/sso.webp" alt="The Single sign-on screen: a Keycloak provider for northwind.example whose Addresses row reads only those it says are verified, in email_verified, and below it the Rules of the Add one form with the box Take addresses as the provider sends them, verified or not"><figcaption>A Keycloak provider, and the Rules at the foot of <strong>Add one</strong>.</figcaption></figure><h2 id="oidc">OpenID Connect</h2><pre><code>quilzo oidc configure --provider google --domain example.com
+<figure class="shot"><img src="/images/sso/sso.webp" alt="The Single sign-on screen: SAML and OpenID Connect providers, and a form with Okta chosen"><figcaption>Adding an identity provider.</figcaption></figure><h2 id="oidc">OpenID Connect</h2><pre><code>quilzo oidc configure --provider google --domain example.com
 quilzo oidc configure --provider microsoft --tenant TENANT
 quilzo oidc configure --issuer https://idp.example.com --client-id ID
 quilzo oidc check</code></pre><p>A sign-in finishes only in the browser that started it: starting one sets a cookie the provider's answer must come back with, so a sign-in somebody else began cannot be completed in your browser to put you in their account.</p><h2 id="saml">SAML</h2><pre><code>quilzo saml presets

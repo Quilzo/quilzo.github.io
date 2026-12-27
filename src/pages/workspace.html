@@ -5,7 +5,7 @@ seo: AI agent terminal: sandboxed commands, files and approvals
 description: Give an AI agent a folder of its own and the programs it may run, each command in a fresh sandbox, with deletes and network use approved by a person.
 lead: An agent can read and write files in a folder of its own and run the programs you name, one command at a time, each in a sandbox that ends when the command does.
 icon: terminal
-screens: Agents
+screens: Jobs
 updated: 2026-11-04
 -->
 
@@ -108,7 +108,6 @@ quilzo agent workspace site-keeper --clear</code></pre>
 <tr><td>Seal its key</td><td><code>quilzo secret set search-brave &lt; key.txt</code></td></tr>
 <tr><td>Search with your own SearXNG</td><td><code>quilzo config set agents.search searxng</code>, then <code>quilzo config set agents.search_url https://search.example.org</code></td></tr>
 </tbody></table></div>
-<p>An agent <a href="/agents/#import">brought from another platform</a> keeps these hands where they have an equivalent here: file-reading, grep, glob and edit tools come in as <code>file_read</code>, <code>file_list</code>, <code>file_search</code> and <code>file_edit</code>; a coding agent's web fetch and web search tools as <code>web_fetch</code>, reading any public host until you narrow <code>fetch</code>, and <code>web_search</code>; and a code interpreter as <code>code_run</code>, Python with no network.</p>
 
 <h2 id="not-yet">Not yet</h2>
 <ul>

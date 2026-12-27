@@ -10,7 +10,7 @@ updated: 2026-11-04
 -->
 
 <div class="definition"><p><strong>Bookings</strong> are appointments taken on the site: one calendar, its hours each week in its own time zone, the dates it is closed, and the services it offers, each with how long it takes and how long to leave after it. A <strong>booking</strong> section on any page offers the free times for one service.</p></div>
-<figure class="shot"><img src="/images/bookings/times.webp" alt="A booking section for a haircut: the service with its length and price, seven days of free times as rounded buttons, a link to later dates, then fields for name, email, telephone and a note, a Book button, and how long the details are kept"><figcaption>Free times for a haircut, on the salon's own page.</figcaption></figure>
+<figure class="shot"><img src="/images/bookings/times.webp" alt="A Book a table page: supper for up to four, with free times on Tuesday and Wednesday"><figcaption>Free times, on the page itself.</figcaption></figure>
 <h2 id="set-up">Set it up</h2>
 <p>On the <strong>Bookings</strong> screen, say:</p>
 <ul>
@@ -26,7 +26,6 @@ quilzo booking setup bookings.json</code></pre>
 <p>Changing the hours or services changes what the site offers at once, as publishing does, so it takes whoever may publish. Then add a <strong>booking</strong> section to a page, naming a service, in the page's editor or with <code>quilzo section add PAGE booking</code>.</p>
 <h2 id="visitor">What a visitor sees</h2>
 <p>The section shows the next seven days with free times, and <strong>Later dates</strong> for more. The times are buttons with no script behind them, so they work with a keyboard and a screen reader. A visitor picks one, gives a name and an email address, and optionally a telephone number and a note, and books.</p>
-<figure class="shot"><img src="/images/bookings/booked.webp" alt="The same section after booking: You are booked for Thursday 29 October 2026 at 10:00, London time, with Add to your calendar and Cancel this booking"><figcaption>The booking, on the page it was made on.</figcaption></figure>
 <p>They are shown the booking on the same page, at an address only they were given. From there they can add it to their calendar, as a file every calendar reads, with the address to come back to. They can also cancel it until it starts. Nobody needs an account.</p>
 <p>A time is free when it is within the hours, not on a closed date, not sooner than the notice, and clear of every booking and the time left after it, whatever service that booking was for. On the day the clocks change, ten o'clock is still offered at ten, and a time the clocks skip is not offered. The time is checked again as it is booked, so two visitors who saw the same free time cannot both get it.</p>
 <h2 id="who">Who booked, and where that is kept</h2>
@@ -36,7 +35,7 @@ quilzo booking setup bookings.json</code></pre>
 <li><strong>who booked</strong>: name, email, telephone and note. The public site writes it once and cannot read it back. You read it on the Bookings screen or with <code>quilzo booking list</code>, and it is forgotten the set number of days after the appointment.</li>
 </ul>
 <p>So a flaw in the part of Quilzo that faces the internet could show that somebody booked a haircut at ten on Tuesday, and not who. The audit log records that a booking was made or cancelled, from where and for which service, and never by whom.</p>
-<figure class="shot"><img src="/images/bookings/screen.webp" alt="The Bookings screen: each booking with its day and time, the service, the name, email and telephone of who booked, their note, and a Cancel menu; one marked cancelled by the visitor; then a link to download the bookings as a calendar file, Pause new bookings, and A calendar address for your phone"><figcaption>The Bookings screen.</figcaption></figure>
+<figure class="shot"><img src="/images/bookings/screen.webp" alt="The Bookings screen: two tables booked, with who booked them and a note, and buttons to pause bookings or add them to a phone calendar"><figcaption>The Bookings screen.</figcaption></figure>
 <h2 id="manage">Cancel, pause, and your own calendar</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">On the screen</th><th scope="col">Or run</th></tr></thead>

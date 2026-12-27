@@ -1,0 +1,10 @@
+# Pages that are gone, and the page to read instead. Each old address stays,
+# as a page that sends the reader on.
+fleet agents
+collaboration today
+cases shield
+workforce people
+vulnerabilities install
+detection logging
+automations agents
+collect ai-evidence

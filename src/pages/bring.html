@@ -1,7 +1,7 @@
 <!--
 title: Bring your site from anywhere, by its address or its export
 short: Bring your site
-seo: Move a website from WordPress, Ghost, Hugo, Wix or dotCMS
+seo: Move your website from WordPress, Wix or Squarespace
 description: Move a site in by its address or the file it exported: its pages, posts, menus, pictures and look, with redirects so its old addresses keep working.
 lead: Give Quilzo your old site's address, or the file it exported. It reads the site the way a careful visitor would and hands you all of it as one package to read before anything changes.
 icon: transfer
@@ -9,7 +9,7 @@ screens: Make
 updated: 2026-11-18
 -->
 
-<div class="definition"><p>Most sites somebody wants to move have no export file, but every site has pages. <strong>Bring your site</strong> reads a live site by its address, whatever it was built with: Wix, Squarespace, Webflow, WordPress, dotCMS, Drupal or pages written by hand. A site that can export itself comes in from the file instead, with its posts as a <a href="/blog/">blog</a>. Either way it becomes a <a href="/site/">site package</a>, which you read and install as one decision.</p></div>
+<div class="definition"><p>Most sites somebody wants to move have no export file, but every site has pages. <strong>Bring your site</strong> reads a live site by its address, whatever it was built with: a site builder, a content system, or pages written by hand. A site that can export itself comes in from the file instead, with its posts as a <a href="/blog/">blog</a>. Either way it becomes a <a href="/site/">site package</a>, which you read and install as one decision.</p></div>
 <h2 id="bring">Bring it in</h2>
 <pre><code># read it and write the package, to read first
 quilzo site import https://your-old-site.example
@@ -17,7 +17,7 @@ quilzo site import https://your-old-site.example
 quilzo site import https://your-old-site.example --install
 quilzo publish</code></pre>
 <p>In the admin, <strong>Make › Bring your site</strong> asks for the address, what the site is called (what it calls itself by default), how many pages to read, and whether to keep its pictures. You see the package before anything is installed.</p>
-<figure class="shot"><img src="/images/bring/form.webp" alt="The Bring your site form: the site's address, what it is called, how many pages to read, a box to keep the pictures it describes, and a Read it button"><figcaption>Bring your site, on the Make screen.</figcaption></figure>
+<figure class="shot"><img src="/images/bring/form.webp" alt="Bring your site, on the Make screen: its address, what it is called, how many pages to read, and Read it"><figcaption>Bring your site, on the Make screen.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
 <tbody>
@@ -46,7 +46,6 @@ quilzo site import ./my-hugo-site --install</code></pre>
 <tr><td>Webflow, or any site of plain pages</td><td>The zip of its pages</td></tr>
 </tbody></table></div>
 <p>Pages come in as pages. Posts become the blog, each at <code>/post/its-link</code> with its picture, author, tags, dates and the pictures among its words, and the home page lists the newest. A link from one page or post to another goes to where it is now, and every old address, including a post's other addresses, redirects there.</p>
-<figure class="shot"><img src="/images/bring/post.webp" alt="A post brought from a Hugo site: Rye, at last, by Sam Baker, with its picture, a heading What changed, a numbered list of three, a second picture among its words, a quotation, links, its tags, and a link to the older post"><figcaption>A post brought from a Hugo site, published.</figcaption></figure>
 <p>What an export holds that is not ready for everybody stays behind and is counted on the card: drafts, scheduled and private posts, and posts for members or paying subscribers, which moving must not make public. So do comments, which posts here do not take yet, and a generator's shortcodes, whose words are kept. A Markdown site's templates and scripts are never run.</p>
 <p>Nothing in the file is fetched while it is read. A folder is read through a root that nothing outside it can be reached from, and its pictures are its own files; an export's pictures come through the same fetcher as a crawl's. The posts travel as records named by the hash of the file they wait in, so the package stays one you can read, and they are written once, when it is first installed. Bringing a site is for a site that does not have one yet: on one with a blog or a home page already, the install refuses and says which parts.</p>
 <h2 id="read">How it reads a site</h2>
@@ -67,7 +66,6 @@ quilzo site import ./my-hugo-site --install</code></pre>
 <tr><td>Old addresses such as <code>/About_Us.html</code></td><td>Redirects to the new pages, so links and search results keep working</td></tr>
 </tbody></table></div>
 <p>Every brought site also gets a question box that answers visitors from the site's own pages.</p>
-<figure class="shot"><img src="/images/bring/check.webp" alt="The check page for a bakery's site brought from its address: who made it and from where, one administrator approves it, and what it shows: the site's name and look, keeping two old addresses working, its five pages and its two menus"><figcaption>A brought site is read like any package before it is installed.</figcaption></figure>
 <h2 id="left">What it leaves behind, and says so</h2>
 <p>The card lists what did not come, so nothing goes missing without you knowing:</p>
 <ul>
@@ -89,7 +87,6 @@ quilzo site import ./my-hugo-site --install</code></pre>
 <p>An agent connected over MCP can bring a site in with <code>site_import</code>, up to thirty pages. What it brings waits as a proposal for you to read and install (see <a href="/site/#crew">the site crew</a>). It leaves the pictures behind, since nothing an agent brings is kept before you decide; bring the site in from Make to keep them.</p>
 <h2 id="after">After it is in</h2>
 <p>The pages are in the draft, marked as carried over by software, so the AI-content disclosure is right (see <a href="/provenance/">Provenance</a>). Read them, change what you like, and publish. Moving off your old host can wait until the new site is live.</p>
-<figure class="shot"><img src="/images/bring/home.webp" alt="The bakery's home page as brought in: its name and menu, a tinted hero with its heading and lead, then its own sections, and an Ask button"><figcaption>The bakery's home page, brought in and published.</figcaption></figure>
 <section class="see-also">
 <h2 id="next">Next</h2>
 <ul class="cards">

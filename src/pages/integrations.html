@@ -5,7 +5,7 @@ seo: MCP gateway: tool pinning, approvals and audit for AI agents
 description: Give AI agents tools on MCP servers you approve, refuse a tool whose definition changed, and offer your MCP servers to other agents with approvals.
 lead: Agents call only the tools a person agreed to, as those tools were on the day they agreed, and other vendors' agents reach your tool servers only through Quilzo.
 icon: integrations
-screens: Integrations, Your accounts
+screens: Integrations, Connections
 updated: 2026-11-04
 -->
 
@@ -55,8 +55,8 @@ quilzo integrations pin tracker list_issues create_issue</code></pre>
 </li>
 <li>
 <h3>Check it in the admin</h3>
-<p><span class="where">Administration › Integrations</span> shows each server, what it may call, how it authenticates, and whether it is offered through the gateway.</p>
-<figure class="shot"><img src="/images/integrations/integrations.webp" alt="The Integrations screen: tracker reaches tracker.example.com, may call list_issues and create_issue, is enabled and offered through the gateway to authors"><figcaption>A declared tool server, offered through the gateway. The waiting call shown is sample data in the program's own format.</figcaption></figure>
+<p><span class="where">Settings › Integrations</span> shows each server, what it may call, how it authenticates, and whether it is offered through the gateway.</p>
+<figure class="shot"><img src="/images/integrations/integrations.webp" alt="The Integrations screen: a calendar declared and switched off, with what it may call, above the webhooks"><figcaption>What reaches outside, and what each may call.</figcaption></figure>
 </li>
 </ol>
 
@@ -79,7 +79,7 @@ quilzo integrations import billing-openapi.json --uses getInvoice,listInvoices -
 <p>A server's <code>server.json</code> from the MCP registry becomes a declaration of its Streamable HTTP address. Without <code>--uses</code> the server is asked what it offers and nothing is declared:</p>
 <pre><code>quilzo integrations import server.json
 quilzo integrations import server.json --uses list_issues,create_issue --secret tracker-token</code></pre>
-<p>A server published only as a package runs on your side first; give its address with <code>--endpoint</code>. Another vendor's agent is imported the same way, from its A2A agent card, as kind <code>a2a</code> (see <a href="/a2a/#other-agents">A2A</a>).</p>
+<p>A server published only as a package runs on your side first; give its address with <code>--endpoint</code>. Another vendor's agent is imported the same way, from its A2A agent card, as kind <code>a2a</code> (see <a href="/a2a/#call-other-agents">A2A</a>).</p>
 <h2 id="agents-use-tools">Let an agent use a tool</h2>
 <p>An agent names each tool it needs, on its host, with a purpose, in its declaration. Tools that change something can ask first:</p>
 <pre><code>"tools": [
@@ -127,7 +127,7 @@ quilzo integrations template google-calendar --uses listEvents</code></pre>
 </li>
 <li>
 <h3>People connect their own accounts</h3>
-<p>Each person opens <span class="where">Administration › Your accounts</span> and presses <strong>Connect</strong> beside the provider, then signs in there and agrees.</p>
+<p>Each person opens <span class="where">Settings › Connections</span> and presses <strong>Connect</strong> beside the provider, then signs in there and agrees.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
 <tbody>
@@ -169,13 +169,11 @@ quilzo integrations template google-calendar --uses listEvents</code></pre>
 <li>
 <h3>Decide the calls that wait</h3>
 <p>A call to a tool under <code>--ask</code> waits under <strong>Calls waiting for a person</strong>. Approved, exactly that call goes through once, within the hour. Somebody other than the person it acts for must decide.</p>
-<figure class="shot"><img src="/images/integrations/held.webp" alt="Calls waiting for a person: create_issue on tracker for helpdesk-bot through the help desk agent, with its arguments, and Approve or Decline"><figcaption>A call waiting for a second person (sample data).</figcaption></figure>
 <pre><code>quilzo integrations held
 quilzo integrations approve gq_915959844d12
 quilzo integrations decline gq_915959844d12</code></pre>
 </li>
 </ol>
-<p>Every caller of the gateway, and every tool server, also appears on the <a href="/fleet/">Fleet</a> map.</p>
 
 <h2 id="webhooks">Tell other systems when something happens</h2>
 <p>A webhook is a signed POST to a URL you choose when something is <code>published</code>, <code>rolled-back</code>, <code>scheduled</code>, <code>submitted</code> (a form), <code>proposed</code> (a change waiting for approval), <code>booked</code> or <code>booking-cancelled</code> (see <a href="/bookings/">Bookings</a>), <code>subscribed</code> or <code>unsubscribed</code> (see <a href="/newsletter/">Newsletter</a>). Only https endpoints are accepted.</p>
@@ -190,7 +188,7 @@ def verify(key, timestamp, body, signature, now=None):
     for field in (timestamp.encode(), body):
         mac.update(struct.pack("&gt;Q", len(field)) + field)
     return hmac.compare_digest("v1=" + mac.hexdigest(), signature)</code></pre>
-<figure class="shot"><img src="/images/integrations/webhooks.webp" alt="The Webhooks section: one endpoint receiving every event, its key partly shown, with Turn off and Remove"><figcaption>Webhooks, under Integrations.</figcaption></figure>
+<figure class="shot"><img src="/images/integrations/webhooks.webp" alt="Webhooks: one address told of everything, a form for another, and recent deliveries with why two failed"><figcaption>Webhooks, and what became of each delivery.</figcaption></figure>
 <p><code>quilzo webhook list</code>, <code>webhook test</code> and <code>webhook remove ID</code> manage them.</p>
 
 <h2 id="telemetry">Traces and the audit log, to your own tools</h2>
@@ -217,7 +215,6 @@ quilzo siem verify audit.jsonl --envelope evidence.json</code></pre>
 <section class="see-also">
 <h2 id="next">Next</h2>
 <ul class="cards">
-<li><a class="card" href="/fleet/"><span class="card-icon"><icon name="fleet"></icon></span><h3 class="card-title">The fleet</h3><p>Every agent, app and tool server, and who called what.</p></a></li>
 <li><a class="card" href="/a2a/"><span class="card-icon"><icon name="handshake"></icon></span><h3 class="card-title">A2A</h3><p>Tasks from other agents, run under your declarations.</p></a></li>
 </ul>
 </section>

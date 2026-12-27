@@ -11,7 +11,7 @@ updated: 2026-11-04
 
 <div class="definition"><p>A <strong>page</strong> is a set of fields; what it looks like is the template's job, so the same page can be a web page, a feed entry and an API response. Every change writes a new object named by its hash, and nothing is overwritten.</p></div>
 <h2 id="write">Write and change pages</h2>
-<figure class="shot"><img src="/images/pages/pages.webp" alt="The Pages screen listing every page in the draft and whether it differs from live"><figcaption>Pages: everything in the draft, and what differs from live.</figcaption></figure>
+<figure class="shot"><img src="/images/pages/pages.webp" alt="The Pages screen: eleven pages, what differs from live, and what nobody has checked"><figcaption>Pages: everything in the draft, and what differs from live.</figcaption></figure>
 <p>Open a page to edit it, or type an address in <strong>New page at</strong> on the Pages screen and press <strong>Start writing</strong> to open the editor on a new one. A page bound to a <a href="/types/">type</a> gets a form built from the type; any other page gets a form over its own fields. From the command line:</p>
 <pre><code>quilzo add returns=returns.json     # stage a page into the draft
 quilzo diff                          # what differs from live
@@ -19,7 +19,7 @@ quilzo log                           # the history</code></pre>
 <p>The editor's preview shows what you type before you save. With the admin's script it follows you a moment after you stop typing; without it, <strong>Show in the preview</strong> does the same. Nothing is saved until <strong>Save to draft</strong>. The script also keeps text typed and not saved for the browser tab, so after a reload the editor offers it back with <strong>Put them back</strong> or <strong>Let them go</strong>.</p>
 <p>Beside the fields, <strong>Form on this page</strong> shows one of the site's <a href="/forms/">forms</a> at the foot of the page, and <strong>None</strong> takes it off. Under <strong>Search engines</strong>, a page can be left out of search results, or name the address it copies in <strong>Published first at</strong> (see <a href="/growth/#search-engines">Search engines</a>).</p>
 <h2 id="sections">Build a page from sections</h2>
-<figure class="shot"><img src="/images/pages/sections.webp" alt="The Sections screen"><figcaption>Sections, in order, with what is editable inside each.</figcaption></figure>
+<figure class="shot"><img src="/images/pages/sections.webp" alt="The Sections screen: each page, how many sections it has, and Arrange"><figcaption>Every page made from sections.</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
 <tbody>
@@ -34,7 +34,7 @@ quilzo log                           # the history</code></pre>
 </tbody></table></div>
 <p>A <strong>block</strong> is sections written once and shown on many pages, such as opening hours or a call to action. Change the block and every page that reuses it changes at the next publish. On the Sections screen, <strong>Reuse a block</strong> adds one to the page, and <strong>Make this page a reusable block</strong> turns the page into one. A block is never served on its own: it has no address, no place in the sitemap and no search result. A block still reused on a page cannot be deleted; take it off those pages first.</p>
 <h2 id="share">Share this draft</h2>
-<figure class="shot"><img src="/images/pages/editor-share.webp" alt="The editor for the Delivery in Hebden Bridge page: a notice Shared until 11 Nov 14:02 with the link, its secret redacted; beside the fields, Share this draft with For a week, Make a link, and the link listed with when it ends, who made it and Revoke"><figcaption>A week's link to the draft, for somebody with no account. The secret in the link is redacted here.</figcaption></figure>
+<figure class="shot"><img src="/images/pages/editor-share.webp" alt="Editing the home page, beside Share this draft, which makes a link that ends after a week"><figcaption>A link to the draft, for somebody with no account.</figcaption></figure>
 <p>A link shows somebody with no account a page as the draft is now, on the public site. Later changes do not reach it. It ends when it expires or is revoked.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">To</th><th scope="col">On the screen</th><th scope="col">Or run</th></tr></thead>

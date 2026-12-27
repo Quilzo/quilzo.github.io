@@ -10,7 +10,6 @@ updated: 2026-11-04
 -->
 
 <div class="definition"><p>A <strong>payment link</strong> is a checkout at the provider for one product at one price. Quilzo makes one for each price the published catalogue offers, and shows a Buy button only where a live link charges exactly what the page says.</p></div>
-<figure class="shot"><img src="/images/selling/shop.webp" alt="The demonstration shop: product cards with their price, whether they are in stock, and a Buy button that says what it charges, such as Buy for £24.00"><figcaption>Each button says what it charges, read from the link itself.</figcaption></figure>
 <h2 id="start">Turn payments on</h2>
 <ol class="steps">
 <li><p>Name the catalogue listing, if the site does not already serve one: <code>quilzo config set site.catalogue catalogue</code>. A product needs a slug or an id, a name, a whole-number price in minor units (pence, cents) and a currency.</p></li>
@@ -22,7 +21,7 @@ updated: 2026-11-04
 <p><code>--ship-to</code> lists the countries the checkout asks for a delivery address in; leave it out for downloads, services and collection.</p></li>
 </ol>
 <p>In the admin, <strong>Payments</strong>, under Release, says what is still missing, asks for the second administrator, and shows test or live mode once payments are on.</p>
-<figure class="shot"><img src="/images/selling/payments.webp" alt="The Payments screen: on, through Stripe, in test mode, eleven products for sale and eleven payment links selling them, with buttons to bring the links up to date and to show the latest orders"><figcaption>Payments, under Release.</figcaption></figure>
+<figure class="shot"><img src="/images/selling/payments.webp" alt="The Payments screen before payments are on, with the three steps that turn them on"><figcaption>Payments, under Data.</figcaption></figure>
 <h2 id="links">How the links follow the prices</h2>
 <ul>
 <li>After every publish, rollback and scheduled publish, the links are brought into line with the live catalogue. A new price gets a new link first; then the old one is retired, so a product is never without a way to buy it at the price the page shows.</li>

@@ -2,11 +2,11 @@
 title: Get started with Quilzo in a minute
 short: Get started
 seo: Get started with Quilzo: your first site in a minute
-description: Download one file, open it, add your passkey, and tell the assistant what you want. How to build your first website or web app with Quilzo.
-lead: Open one file, say what you want, and press Publish.
+description: Paste one line, add your passkey, and tell the assistant what you want. How to build your first website or web app with Quilzo.
+lead: Paste one line, say what you want, and press Publish.
 icon: start
 screens: Get started, Find, You
-updated: 2026-12-27
+updated: 2026-12-28
 -->
 
 <div class="definition"><p><strong>Quilzo</strong> is a web app builder with one AI agent inside. One AI agent builds your web app, then does its daily work, within limits it can't talk its way past. It is free, open source and one program, with nothing to install beside it.</p></div>
@@ -17,14 +17,16 @@ updated: 2026-12-27
 <ol class="steps">
 <li>
 <h3>Get the program</h3>
-<p><a href="https://quilzo.io/download/">Download it</a> for Windows, a Mac or Linux. On Windows, open the file. On a Mac or Linux, one line fetches it and starts it:</p>
-<pre><code>curl -fL -o quilzo https://github.com/Quilzo/Quilzo/releases/latest/download/quilzo-linux-amd64 &amp;&amp; chmod +x quilzo &amp;&amp; ./quilzo start</code></pre>
-<p>On a Mac, write <code>quilzo-darwin-arm64</code>, or <code>quilzo-darwin-amd64</code> with an Intel processor. <a href="/install/">Install and run it</a> says how to check the file first.</p>
+<p>On Windows, press the Windows key, type <strong>PowerShell</strong>, open it and paste this:</p>
+<pre><code>irm https://quilzo.io/install.ps1 | iex</code></pre>
+<p>On a Mac or Linux, open <strong>Terminal</strong> and paste this:</p>
+<pre><code>curl -fsSL https://quilzo.io/install.sh | sh</code></pre>
+<p>It gets Quilzo, checks it, puts it with your other programs and opens it. It asks for no administrator and no password. To take the file yourself, see <a href="https://quilzo.io/download/">Download</a>.</p>
 </li>
 <li>
 <h3>Add your passkey</h3>
 <p><code>quilzo start</code> makes the place everything is kept, serves the admin and your site, and opens a page in your browser. Add your passkey there, with your fingerprint, your face or a PIN, and you are in. There is no password to remember.</p>
-<p>Your work is at <code>http://localhost:8080</code> and your site at <code>http://localhost:8081</code>, on this computer only. Run <code>quilzo start</code> again whenever you want Quilzo; it makes nothing twice.</p>
+<p>Your work is at <code>http://localhost:8080</code> and your site at <code>http://localhost:8081</code>, on this computer only. Open Quilzo from your programs, or run <code>quilzo start</code>, whenever you want it; it makes nothing twice.</p>
 </li>
 <li>
 <h3>Choose who answers</h3>

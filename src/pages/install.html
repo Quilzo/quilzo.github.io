@@ -5,14 +5,22 @@ seo: Install Quilzo: build from source or a container, run it
 description: Build Quilzo from source or as a container, run it with Docker Compose or by hand: admin on loopback, TLS, a separate log writer, encrypted backups.
 lead: Get the program, check it came from this project, and run it the way it is meant to be run.
 icon: download
-updated: 2026-12-03
+updated: 2026-12-28
 -->
 
 <div class="definition"><p>Quilzo is <strong>one static binary</strong> with no dependencies to install. <code>quilzo start</code> runs both parts for you on one computer. On a server they are kept apart: it runs as two processes from the same store: <code>quilzo serve</code>, the admin, which belongs on loopback; and <code>quilzo site</code>, the public site, which has no editing surface at all.</p></div>
 <h2 id="get-it">Get the program</h2>
-<p>Download a release, run the release's container image, or build either from the source.</p>
+<p>Paste one line, download a release, run the release's container image, or build either from the source.</p>
 <ol class="steps">
-<li><h3>Download a release</h3><p>Each release has one static binary for Linux, macOS and Windows on amd64 and arm64, a <code>SHA256SUMS</code> list, a CycloneDX bill of materials and a cryptographic inventory. Check the file before you run it: the checksum proves it matches the list, and the attestation proves this project's release workflow built it from a tag, and names the tag.</p>
+<li><h3>Paste one line</h3><p>On Windows, in PowerShell:</p>
+<pre><code>irm https://quilzo.io/install.ps1 | iex</code></pre>
+<p>On a Mac or Linux, in a terminal:</p>
+<pre><code>curl -fsSL https://quilzo.io/install.sh | sh</code></pre>
+<p>It gets the latest release for this computer and keeps it only when it is the same as the release's <code>SHA256SUMS</code> says. It is put under your own account: in the Start menu on Windows, in the Applications folder of your home on a Mac, and with your other programs on Linux. The same line again gets a newer version, also while the old one is open. To take it away:</p>
+<pre><code>$env:QUILZO_INSTALL = 'remove'; irm https://quilzo.io/install.ps1 | iex    # Windows
+curl -fsSL https://quilzo.io/install.sh | QUILZO_INSTALL=remove sh          # a Mac or Linux</code></pre>
+<p>What you made stays in the <code>Quilzo</code> folder of your account.</p></li>
+<li><h3>Or download a release</h3><p>Each release has one static binary for Linux, macOS and Windows on amd64 and arm64, a <code>SHA256SUMS</code> list, a CycloneDX bill of materials and a cryptographic inventory. Check the file before you run it: the checksum proves it matches the list, and the attestation proves this project's release workflow built it from a tag, and names the tag.</p>
 <pre><code>curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/quilzo-linux-amd64
 curl -fLO https://github.com/Quilzo/Quilzo/releases/latest/download/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS

@@ -6,7 +6,7 @@ Quilzo is one Go binary with no third-party dependencies, licensed under Apache-
 
 ## Get started
 
-- [Get started with Quilzo in a minute](https://quilzo.github.io/start/): Download one file, open it, add your passkey, and tell the assistant what you want. How to build your first website or web app with Quilzo.
+- [Get started with Quilzo in a minute](https://quilzo.github.io/start/): Paste one line, add your passkey, and tell the assistant what you want. How to build your first website or web app with Quilzo.
 - [Watch Quilzo build an app, and then run it](https://quilzo.github.io/demo/): Nine minutes with Quill the puppy: set up on Cloudflare, build a site and an app, bookings, jobs, sign-in, security, analytics, and how Quilzo compares.
 - [Quilzo compared with WordPress, EmDash, Lovable, Framer and Wix](https://quilzo.github.io/compare/): A free, open-source alternative to WordPress, EmDash, Lovable, Framer and Wix. What each says about itself, with sources, and what you get with Quilzo.
 - [Put it online, on your own Cloudflare account](https://quilzo.github.io/online/): Move your site and app to your own Cloudflare account in a minute or two. The free plan is enough to begin, and the makers of Quilzo see none of it.

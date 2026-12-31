@@ -1,0 +1,55 @@
+<!--
+title: Look after customers: letters, reviews and the inbox
+short: Look after customers
+seo: Booking reminders, customer reviews and one inbox
+description: Reminders before a visit and thanks after it, reviews only from people who booked or bought, and one inbox with the longest wait on top.
+lead: Reminders, thanks, reviews and answers, so that nobody who found you is lost.
+icon: people
+screens: Letters, Reviews, Inbox, Mail
+updated: 2026-12-31
+-->
+
+<h2 id="letters">Letters that send themselves</h2>
+<p>Under <strong>Letters</strong> are the five a customer gets after they book or buy: that it is booked, a reminder the morning before, that it was called off, that it is paid, and thanks with a way to say how it was, the morning after a visit or a week after buying. The reminder is the one that fills empty chairs.</p>
+<figure class="shot"><img src="/images/customers/letters.webp" alt="The Letters screen: each letter, when it is sent, and buttons to see it and to change it"><figcaption>Read each one, change any of the words, or leave one out.</figcaption></figure>
+<p>They are off until somebody who may publish turns them on. They need <a href="#mail">mail</a> and an <code>https</code> address.</p>
+<ul>
+<li>Nobody is written to about anything booked or bought before you turned them on, except about a visit still to come: its reminder, that it is called off, and thanks after it.</li>
+<li>One address is told of at most three bookings it makes in a day, and what somebody typed as a note is never in a letter, because the address may be a stranger's. A booking you call off is always told of.</li>
+<li>A mail server that is away is tried again for most of a day. Bookings marks whose letter has not gone, so you can ring them.</li>
+<li>To thank a buyer, Quilzo reads their name and address from Stripe and keeps neither.</li>
+<li>The greeting, the dates and the buttons are in English for now. Your own words can be in any language.</li>
+</ul>
+<h2 id="friend">Bring a friend</h2>
+<p>The thank-you letter can end with a page to pass on, by a <a href="/found/#links">link of your own</a>, so you see how many come by it. Give a <a href="/selling/#vouchers">voucher code</a> with it and the friend gets something off at a Buy button; it does nothing on a booking or its deposit. Nobody is asked who they told, and nothing is given for telling.</p>
+<h2 id="reviews">What customers say</h2>
+<p>The link in the thank-you letter opens a page of your own site: five choices, a few words and the name to show. What they say is on your site at once, wherever a page has a <code>reviews</code> section, with the average worked out from everybody's.</p>
+<ul>
+<li>Only somebody who booked or bought here is asked, once for each booking or order, and nobody else can say anything.</li>
+<li>Somebody who booked and never came is not asked: press <strong>Did not come</strong> beside the booking.</li>
+<li>Everybody is asked, and everybody is offered your listing on the map as well.</li>
+<li>Answer on the <strong>Reviews</strong> screen. The next customer reads how you deal with a complaint more closely than the complaint.</li>
+<li>Words that give somebody's private details away, or are abuse or an advert, can be kept off the page, with the name beside them. The page says so, and the stars still count. A review cannot be taken off for being bad: the law in many countries forbids it, and a page of nothing but praise is not believed.</li>
+<li>When somebody changes what they said, you are told, and your answer is marked as from before it.</li>
+</ul>
+<p>A site made before there were reviews has a layout with no place for them, and the screen says so. Choose your starter again under <strong>Design</strong>: your words stay, a layout you changed by hand does not.</p>
+<figure class="shot"><img src="/images/customers/reviews.webp" alt="The Reviews screen: the average, how many gave each number of stars, and one review with buttons to answer it"><figcaption>Each comes from a link sent for one booking or order.</figcaption></figure>
+<h2 id="inbox">One inbox</h2>
+<p><strong>Inbox</strong>, under People, is everybody waiting for you: what came through your forms, and visitors who asked a chatbot for a person. Whoever has waited longest is on top. Write and press <strong>Send</strong>, and the answer goes by mail in the business's name. If somebody else answered while you were writing, yours is not sent: you are shown theirs, with your words still in the box.</p>
+<p><strong>Suggest an answer</strong> writes one from your published pages for you to finish. Where your pages do not answer, it says so and leaves the middle to you: it never makes up a price or a date. No job and no assistant can send an answer. A person does.</p>
+<h2 id="mail">The mail server</h2>
+<p><strong>Settings › Mail</strong> takes what your mail service calls its SMTP settings, and <strong>Send a test</strong> sends one letter. A letter goes out encrypted, to a server that proves its name, or not at all. On your own Cloudflare account the ports are 587, 465, 2525 and 2587; Cloudflare lets no mail out by port 25.</p>
+<h2 id="cli">On the machine</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">To</th><th scope="col">Run</th></tr></thead>
+<tbody>
+<tr><td>Set the mail server</td><td><code>quilzo mail set smtp.example.org --from hello@example.org --user NAME &lt; password.txt</code></td></tr>
+<tr><td>Send yourself every letter</td><td><code>quilzo letters test you@example.com</code></td></tr>
+<tr><td>Turn letters on</td><td><code>quilzo letters on</code></td></tr>
+<tr><td>Change one</td><td><code>quilzo letters set before --subject "Tomorrow: {what}" --words "See you at {when}."</code></td></tr>
+<tr><td>Say that nobody came</td><td><code>quilzo booking missed ID</code>, and <code>--undo</code></td></tr>
+<tr><td>Answer a review</td><td><code>quilzo reviews answer ID "Thank you. We have a second fitter now."</code></td></tr>
+<tr><td>See who is waiting</td><td><code>quilzo inbox</code></td></tr>
+</tbody></table></div>
+<p><code>quilzo serve</code> sends the letters. Without it running, put <code>quilzo letters send</code> in a timer.</p>
+<p>See also <a href="/bookings/">Bookings</a>, <a href="/selling/">Selling</a> and <a href="/found/">Get found</a>.</p>

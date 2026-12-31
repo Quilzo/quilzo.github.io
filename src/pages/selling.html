@@ -6,21 +6,21 @@ description: Sell the catalogue through Stripe's hosted checkout: a Buy button o
 lead: A Buy button beside every product that can be bought, charging exactly the price the page shows, with the card and the order kept by the provider and not here.
 icon: selling
 screens: Payments
-updated: 2026-11-04
+updated: 2026-12-31
 -->
 
-<div class="definition"><p>A <strong>payment link</strong> is a checkout at the provider for one product at one price. Quilzo makes one for each price the published catalogue offers, and shows a Buy button only where a live link charges exactly what the page says.</p></div>
+<div class="definition"><p>A <strong>payment link</strong> is a checkout at the provider for one product at one price. Quilzo makes one for each price the published catalogue offers, and one for each deposit, and shows a Buy button only where a live link charges exactly what the page says.</p></div>
 <h2 id="start">Turn payments on</h2>
 <ol class="steps">
 <li><p>Name the catalogue listing, if the site does not already serve one: <code>quilzo config set site.catalogue catalogue</code>. A product needs a slug or an id, a name, a whole-number price in minor units (pence, cents) and a currency.</p></li>
-<li><p>Keep a Stripe key sealed in the store. A <strong>restricted key</strong> is enough, and it is safer than a secret key, which can also refund, pay out and read every customer. Allow it to write Prices, Products and Payment Links, and to read Checkout Sessions:</p>
+<li><p>Keep a Stripe key sealed in the store. A <strong>restricted key</strong> is enough, and it is safer than a secret key, which can also refund, pay out and read every customer. Allow it to write Prices, Products and Payment Links, and to read Checkout Sessions. For voucher codes, allow it to write Coupons and Promotion Codes too:</p>
 <pre><code>quilzo secret set stripe &lt; key.txt</code></pre>
 <p>Or set <code>QUILZO_SECRET_STRIPE</code> in the admin's environment. A test key (<code>rk_test_…</code>) takes test payments; the screen says which you have.</p></li>
 <li><p>Ask for payments to be turned on. A second administrator approves it, in <a href="/agents/#approvals">Approvals</a> or with <code>quilzo pending approve ID</code>, because from then on a price on a page is a price somebody pays. A store with only one administrator approves it alone, and the record says so.</p>
 <pre><code>quilzo pay enable stripe --ship-to GB,IE --done "Thank you. We post within two working days."</code></pre>
 <p><code>--ship-to</code> lists the countries the checkout asks for a delivery address in; leave it out for downloads, services and collection.</p></li>
 </ol>
-<p>In the admin, <strong>Payments</strong>, under Release, says what is still missing, asks for the second administrator, and shows test or live mode once payments are on.</p>
+<p>In the admin, <strong>Payments</strong>, under Data, says what is still missing, asks for the second administrator, and shows test or live mode once payments are on.</p>
 <figure class="shot"><img src="/images/selling/payments.webp" alt="The Payments screen before payments are on, with the three steps that turn them on"><figcaption>Payments, under Data.</figcaption></figure>
 <h2 id="links">How the links follow the prices</h2>
 <ul>
@@ -31,12 +31,20 @@ updated: 2026-11-04
 </ul>
 <h2 id="subscriptions">Sell a subscription</h2>
 <p>A catalogue row with <code>"interval"</code> set to <code>week</code>, <code>month</code> or <code>year</code> is sold as a subscription. Its price at Stripe is a recurring one, its payment link starts a subscription, and its Buy button says how often, such as <strong>Buy for £12.00 a month</strong>. Monthly and yearly at the same price are two offers, each with a link of its own. A row whose interval is anything else is not offered at all, and shows no button. The subscription is kept at Stripe, as orders are.</p>
+<h2 id="vouchers">Voucher codes</h2>
+<p>A word a buyer types at the checkout for something off, for somebody new or to bring somebody back. Make one under <strong>Payments</strong>: a part of the price up to 90%, or an amount less than your cheapest product costs, with a last day and a number of uses if you like. It is for what is sold at a Buy button; a deposit takes no code.</p>
+<pre><code>quilzo pay voucher add WELCOME10 --off 10% --until 2027-01-31 --most 100
+quilzo pay voucher                        # how often each was used
+quilzo pay voucher stop WELCOME10</code></pre>
+<p>Stripe counts it and stops it. The checkout shows a box for a code only while there is one to type. Nothing on the site announces it: tell people, or put it on a page. The assistant can see which codes there are and cannot make one, since a code is money.</p>
+<h2 id="deposits">Deposits</h2>
+<p>With payments on, a service on <a href="/bookings/#deposit">Bookings</a> can ask for a deposit. It needs no catalogue.</p>
 <h2 id="keeps">What Quilzo keeps, and what it never does</h2>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Thing</th><th scope="col">Where it lives</th></tr></thead>
 <tbody>
-<tr><td>Card numbers, names, email and delivery addresses</td><td>At Stripe, collected by its checkout under its privacy notice. Never here.</td></tr>
-<tr><td>Orders</td><td>At Stripe. <code>quilzo pay orders</code> and <strong>Show the latest orders</strong> read the latest from Stripe when somebody asks; nothing is written down, and the audit log records that somebody looked, not who bought.</td></tr>
+<tr><td>Card numbers, names, email and delivery addresses</td><td>At Stripe, collected by its checkout under its privacy notice. With <a href="/customers/#letters">letters</a> on, the name and email address are read from there to thank the buyer, and not kept.</td></tr>
+<tr><td>Orders</td><td>At Stripe. <code>quilzo pay orders</code> and <strong>Show the latest orders</strong> read the latest from Stripe when somebody asks; the audit log records that somebody looked, not who bought. With letters on, what was bought and when is kept beside the link that asks how it was.</td></tr>
 <tr><td>The Stripe key</td><td>Sealed in the store, read by the admin only, over a connection declared as the <code>payments</code> purpose so an isolated deployment can see and refuse it (see <a href="/isolated/">Isolated deployments</a>).</td></tr>
 <tr><td>The payment links</td><td>In the store, read by the site. The confined site proves at start that it cannot write them, because a site that could would be able to send every Buy button to somebody else's checkout.</td></tr>
 </tbody></table></div>

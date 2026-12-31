@@ -30,6 +30,7 @@ newsletter
 media
 languages
 members
+customers
 chatbots
 chatbot-safety
 scripts
@@ -60,6 +61,7 @@ api
 ## Publish and grow
 today
 publishing
+found
 growth
 shopping-agents
 visiting-agents

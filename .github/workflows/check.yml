@@ -1,23 +1,18 @@
+# Every address the old guide had has to answer, and has to lead to a page that
+# is there. Read-only: this checks files and addresses, and writes nothing.
 name: check
 
-# The manual is the target of every Help link in the Quilzo admin, so the
-# thing worth checking on every push is that each guide the application links
-# to exists, that no link inside the manual lands nowhere, that every picture is
-# in the repository, and that the committed pages are what src/ builds.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
 
-# Read-only: this checks files and writes nothing.
 permissions:
   contents: read
 
 jobs:
-  # Two jobs, named for the two promises branch protection asks for. Both run
-  # the generator's check, which builds every page in memory and fails on any
-  # difference from what is committed.
+  # Two jobs, by the names branch protection asks for.
   anchors:
     runs-on: ubuntu-latest
     steps:
@@ -27,7 +22,7 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
-      - name: Every guide the Quilzo admin links to is a page here
+      - name: The pages are what moved.txt makes
         run: go run ./gen -check
 
   links:
@@ -37,5 +32,5 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod
-      - name: No link lands nowhere, every picture exists, and the pages are what src/ builds
-        run: go run ./gen -check
+      - name: Every new address is there on quilzo.io, so nobody is sent in a circle
+        run: go run ./gen -live

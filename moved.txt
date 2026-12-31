@@ -1,0 +1,85 @@
+# Every address the old guide had, and where it leads now: the old address, the
+# new one on https://quilzo.io, and the name of what is there. The first line is
+# the old front page.
+#
+# A line that ends in "gone" was about something the new Quilzo does not have.
+
+/                    /manual/                                        The manual
+/start/              /guide/                                         Your first five minutes
+/install/            /manual/#install-it                             Install it
+/concepts/           /manual/#the-window-and-the-chat                The window and the chat
+/today/              /manual/#the-window-and-the-chat                The window and the chat
+/collaboration/      /manual/#the-window-and-the-chat                The window and the chat
+/agents/             /manual/#the-window-and-the-chat                The window and the chat
+/fleet/              /manual/#the-window-and-the-chat                The window and the chat
+/automations/        /manual/#the-window-and-the-chat                The window and the chat
+/make/               /manual/#make-a-web-app                         Make a web app
+/site/               /manual/#make-a-web-app                         Make a web app
+/pages/              /manual/#change-it                              Change it
+/design/             /manual/#change-it                              Change it
+/structure/          /manual/#change-it                              Change it
+/media/              /manual/#pictures                               Pictures
+/publishing/         /manual/#put-it-online                          Put it online
+/online/             /manual/#put-it-online                          Put it online
+/assistant/          /manual/#connect-a-model                        Connect a model
+/models/             /manual/#connect-a-model                        Connect a model
+/transfer/           /manual/#back-up-and-move-to-a-new-computer     Back up, and move to a new computer
+/settings/           /manual/                                        The manual
+/security/           /safe/                                          Private and safe
+/vulnerabilities/    /safe/                                          Private and safe
+/privacy/            /privacy/                                       The privacy policy
+/licence/            /licence/                                       The licence
+/demo/               /                                               What Quilzo does
+
+/a2a/                /whats-new/#the-old-quilzo                      gone
+/agent-identity/     /whats-new/#the-old-quilzo                      gone
+/agent-interface/    /whats-new/#the-old-quilzo                      gone
+/agent-limits/       /whats-new/#the-old-quilzo                      gone
+/ai-evidence/        /whats-new/#the-old-quilzo                      gone
+/api/                /whats-new/#the-old-quilzo                      gone
+/app-data/           /whats-new/#the-old-quilzo                      gone
+/blog/               /whats-new/#the-old-quilzo                      gone
+/bookings/           /whats-new/#the-old-quilzo                      gone
+/bring/              /whats-new/#the-old-quilzo                      gone
+/browser/            /whats-new/#the-old-quilzo                      gone
+/cases/              /whats-new/#the-old-quilzo                      gone
+/chatbot-safety/     /whats-new/#the-old-quilzo                      gone
+/chatbots/           /whats-new/#the-old-quilzo                      gone
+/collect/            /whats-new/#the-old-quilzo                      gone
+/compare/            /whats-new/#the-old-quilzo                      gone
+/compliance/         /whats-new/#the-old-quilzo                      gone
+/credentials/        /whats-new/#the-old-quilzo                      gone
+/detection/          /whats-new/#the-old-quilzo                      gone
+/evals/              /whats-new/#the-old-quilzo                      gone
+/events/             /whats-new/#the-old-quilzo                      gone
+/evolve/             /whats-new/#the-old-quilzo                      gone
+/forms/              /whats-new/#the-old-quilzo                      gone
+/frameworks/         /whats-new/#the-old-quilzo                      gone
+/growth/             /whats-new/#the-old-quilzo                      gone
+/integrations/       /whats-new/#the-old-quilzo                      gone
+/isolated/           /whats-new/#the-old-quilzo                      gone
+/languages/          /whats-new/#the-old-quilzo                      gone
+/logging/            /whats-new/#the-old-quilzo                      gone
+/meetings/           /whats-new/#the-old-quilzo                      gone
+/members/            /whats-new/#the-old-quilzo                      gone
+/memory/             /whats-new/#the-old-quilzo                      gone
+/newsletter/         /whats-new/#the-old-quilzo                      gone
+/passkeys/           /whats-new/#the-old-quilzo                      gone
+/payments/           /whats-new/#the-old-quilzo                      gone
+/people/             /whats-new/#the-old-quilzo                      gone
+/phone/              /whats-new/#the-old-quilzo                      gone
+/programs/           /whats-new/#the-old-quilzo                      gone
+/provenance/         /whats-new/#the-old-quilzo                      gone
+/provisioning/       /whats-new/#the-old-quilzo                      gone
+/research/           /whats-new/#the-old-quilzo                      gone
+/scripts/            /whats-new/#the-old-quilzo                      gone
+/selling/            /whats-new/#the-old-quilzo                      gone
+/shield/             /whats-new/#the-old-quilzo                      gone
+/shopping-agents/    /whats-new/#the-old-quilzo                      gone
+/signins/            /whats-new/#the-old-quilzo                      gone
+/skills/             /whats-new/#the-old-quilzo                      gone
+/sso/                /whats-new/#the-old-quilzo                      gone
+/types/              /whats-new/#the-old-quilzo                      gone
+/visiting-agents/    /whats-new/#the-old-quilzo                      gone
+/workforce/          /whats-new/#the-old-quilzo                      gone
+/workspace/          /whats-new/#the-old-quilzo                      gone

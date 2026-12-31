@@ -2,53 +2,40 @@
 
 # quilzo.github.io
 
-The manual for [Quilzo](https://github.com/Quilzo/Quilzo), the web app builder
-with one AI agent that builds your site or app, then does its daily work. It is
-published at **[quilzo.github.io](https://quilzo.github.io)**.
+The manual of [Quilzo](https://github.com/Quilzo/Quilzo) is at **[quilzo.io/manual](https://quilzo.io/manual/)**.
 
-A guide per page, each with steps taken in a real store and screenshots of the
-screens it describes, in the admin's own Material 3 Expressive design. Every
-screen in the Quilzo admin has a Help link to its guide.
+This was the address of the guide to the Quilzo that ran on a server, which is no
+longer offered. Every old address still answers, with a small page that leads to
+the part of the new manual that fits.
 
-## How it is built
+## The old pages
+
+They are in the history of this repository, as they were on 28 December 2026:
+[a3be32a](https://github.com/Quilzo/quilzo.github.io/tree/a3be32aad396faef7afe8babb0396adc0c06a87a).
+The text of each is in
+[src/pages](https://github.com/Quilzo/quilzo.github.io/tree/a3be32aad396faef7afe8babb0396adc0c06a87a/src/pages),
+and its pictures are in
+[images](https://github.com/Quilzo/quilzo.github.io/tree/a3be32aad396faef7afe8babb0396adc0c06a87a/images).
+
+## What is here
 
 ```
-src/pages/*.html   one guide each: a header comment, then the body
-src/nav.txt        the menu, in order
-src/layout.html    the frame around every page
-src/legacy.txt     the old one-page manual's anchors, and where each moved
-src/moved.txt      pages that are gone, and the page to read instead
-assets/            the stylesheet, the one script, the font and the icons
-images/            screenshots, as WebP, one folder per guide
-gen/               the generator: Go, standard library only
-sections.txt       every guide the Quilzo admin links to
+moved.txt     every old address, the new one, and its name
+kept/         two addresses that stay: programs write them into data as names
+gen/          makes the pages: Go, standard library only
 ```
 
 ```sh
-go run ./gen           # build every page, search.json, sitemap.xml, robots.txt and llms.txt
-go run ./gen -check    # what CI runs: fail if anything differs from src/,
-                       # a link lands nowhere, or a picture is missing
+go run ./gen           # make the pages
+go run ./gen -check    # fail if a page is not what moved.txt makes
+go run ./gen -live     # fail unless every new address is there on quilzo.io
 ```
 
-Each page's header sets its heading, its title and description for search
-results (the generator refuses a title over about 60 characters or a
-description outside 70 to 165), the admin screens it is the Help for, and the
-date it last changed. Pages carry JSON-LD (TechArticle and breadcrumbs; the
-home page SoftwareApplication and WebSite), Open Graph cards and a canonical
-URL.
-
-## The contract with the application
-
-A Help link is `https://quilzo.github.io/SLUG/`, and `docSections` in
-`internal/admin/nav.go` in the Quilzo repository lists the slugs. `sections.txt`
-lists the same, and the build fails if one is not a page. Renaming a guide means
-changing it in both repositories. A Help link from a Quilzo built before the
-manual had pages lands on `/#anchor`; the home page sends it to the page in
-`src/legacy.txt`.
+The checks run the last two. A page here may only lead to one that is there:
+quilzo.io once sent `/manual/` to this place, and if both led to each other,
+people would go round in a circle. For the same reason the pages lead to
+`/manual/?old`: a browser that remembers the old way does not know that address.
 
 ## Licence
 
-The software and this manual are licensed under the Apache License 2.0; see
-[LICENSE](LICENSE). The interface font is
-derived from Google Sans Flex (SIL Open Font License 1.1, in `assets/fonts`), and
-the icons are Material Symbols (Apache-2.0, in `assets/icons`).
+Apache License 2.0; see [LICENSE](LICENSE).

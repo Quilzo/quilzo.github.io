@@ -165,8 +165,10 @@ code { font-size: 0.9em; overflow-wrap: anywhere; }
   border-radius: var(--shape-full); color: var(--on-surface); text-decoration: none;
 }
 .brand .wordmark { display: block; height: 26px; width: auto; }
-.mark-loop { fill: light-dark(#0b57d0, #a8c7fa); }
-.mark-tail { fill: light-dark(#7b4dff, #cbb8ff); }
+.wordmark { fill: none; stroke: currentColor; stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+.wordmark .q { stroke: light-dark(#0b57d0, #a8c7fa); stroke-width: 3.4; }
+.wordmark .t { stroke: light-dark(#7b4dff, #c8b6ff); stroke-width: 3.4; }
+.wordmark circle { fill: light-dark(#7b4dff, #c8b6ff); stroke: none; }
 .brand-sub { font: var(--title-md); color: var(--on-surface-variant); }
 .bar-links { margin-left: auto; display: flex; align-items: center; }
 .menu-toggle { display: none; }
